@@ -1,0 +1,102 @@
+Trong so: {'admission_grade': 0.0769, 'prev_qual_grade': 0.0769, 'cu1_enrolled': 0.0769, 'cu1_credited': 0.0769, 'cu1_approval_rate': 0.0769, 'cu1_grade': 0.0769, 'cu1_evals_per_unit': 0.0769, 'cu1_without_eval': 0.0769, 'debtor': 0.0769, 'tuition_up_to_date': 0.0769, 'scholarship': 0.0769, 'displaced': 0.0769, 'parent_higher_ed': 0.0769}
+Dac trung:
+                      count    mean    std   min    25%     50%    75%     max
+admission_grade     4424.0  126.98  14.48  95.0  117.9  126.10  134.8  190.00
+prev_qual_grade     4424.0  132.61  13.19  95.0  125.0  133.10  140.0  190.00
+cu1_enrolled        4424.0    6.27   2.48   0.0    5.0    6.00    7.0   26.00
+cu1_credited        4424.0    0.71   2.36   0.0    0.0    0.00    0.0   20.00
+cu1_approval_rate   4424.0    0.70   0.37   0.0    0.5    0.83    1.0    1.00
+cu1_grade           4424.0   10.64   4.84   0.0   11.0   12.29   13.4   18.88
+cu1_evals_per_unit  4424.0    1.29   0.57   0.0    1.0    1.20    1.6    3.50
+cu1_without_eval    4424.0    0.14   0.69   0.0    0.0    0.00    0.0   12.00
+debtor              4424.0    0.11   0.32   0.0    0.0    0.00    0.0    1.00
+tuition_up_to_date  4424.0    0.88   0.32   0.0    1.0    1.00    1.0    1.00
+scholarship         4424.0    0.25   0.43   0.0    0.0    0.00    0.0    1.00
+displaced           4424.0    0.55   0.50   0.0    0.0    1.00    1.0    1.00
+parent_higher_ed    4424.0    0.18   0.39   0.0    0.0    0.00    0.0    1.00
+Gower: (4424, 4424) 0.24485670030117035
+{'k': 2, 'cost': 590.8341064453125, 'silhouette': 0.2884107530117035, 'stab_ARI': 0.9375893458435876, 'min_jaccard': 0.954450583179865, 'min_cluster_n': 1998}
+{'k': 3, 'cost': 524.5511474609375, 'silhouette': 0.3224618434906006, 'stab_ARI': 0.7682438036301359, 'min_jaccard': 0.6094414947782456, 'min_cluster_n': 724}
+{'k': 4, 'cost': 470.7394714355469, 'silhouette': 0.3028660714626312, 'stab_ARI': 0.813491250858169, 'min_jaccard': 0.7568907017559973, 'min_cluster_n': 674}
+{'k': 5, 'cost': 445.66015625, 'silhouette': 0.31425783038139343, 'stab_ARI': 0.7445907410249013, 'min_jaccard': 0.5520295943644002, 'min_cluster_n': 310}
+{'k': 6, 'cost': 416.15789794921875, 'silhouette': 0.29263627529144287, 'stab_ARI': 0.6313183642669006, 'min_jaccard': 0.3870333299458355, 'min_cluster_n': 329}
+{'k': 7, 'cost': 385.99005126953125, 'silhouette': 0.32806071639060974, 'stab_ARI': 0.703165754232727, 'min_jaccard': 0.501620685516902, 'min_cluster_n': 275}
+{'k': 8, 'cost': 386.2657470703125, 'silhouette': 0.3371029496192932, 'stab_ARI': 0.6671345732195965, 'min_jaccard': 0.1001243343362222, 'min_cluster_n': 121}
+==> k = 4
+Stability ARI=0.770 Jaccard=[0.758 0.863 0.833 0.667] silhouette=0.303
+
+Ho so cum (trung binh):
+                          0        1        2       3
+admission_grade     126.26   126.51   126.86  128.41
+prev_qual_grade     132.22   132.09   131.98  134.71
+cu1_enrolled          4.37     6.83     6.59    6.32
+cu1_credited          0.00     1.29     0.69    0.39
+cu1_approval_rate     0.00     0.78     0.83    0.88
+cu1_grade             0.09    12.49    12.69   12.37
+cu1_evals_per_unit    0.74     1.50     1.42    1.17
+cu1_without_eval      0.27     0.13     0.14    0.05
+debtor                0.18     0.14     0.09    0.07
+tuition_up_to_date    0.70     0.87     0.92    0.96
+scholarship           0.04     0.11     0.00    1.00
+displaced             0.45     0.00     1.00    0.73
+parent_higher_ed      0.21     0.19     0.23    0.07
+n                   674.00  1384.00  1451.00  915.00
+pct                  15.24    31.28    32.80   20.68
+
+Medoid:
+                         0           1           2      3
+admission_grade     128.2  121.200000  128.600000  128.1
+prev_qual_grade     133.1  132.000000  130.000000  133.0
+cu1_enrolled          5.0    6.000000    6.000000    6.0
+cu1_credited          0.0    0.000000    0.000000    0.0
+cu1_approval_rate     0.0    0.833333    0.833333    1.0
+cu1_grade             0.0   12.200000   12.000000   13.0
+cu1_evals_per_unit    1.0    1.333333    1.333333    1.0
+cu1_without_eval      0.0    0.000000    0.000000    0.0
+debtor                0.0    0.000000    0.000000    0.0
+tuition_up_to_date    1.0    1.000000    1.000000    1.0
+scholarship           0.0    0.000000    0.000000    1.0
+displaced             0.0    0.000000    1.000000    1.0
+parent_higher_ed      0.0    0.000000    0.000000    0.0
+
+Chi-square: chi2(6) = 1184.50, p = 1.08e-252, V = 0.366, min expected = 121.0
+Quan sat:
+ Target   Dropout  Enrolled  Graduate
+cluster                             
+0            554        67        53
+1            405       318       661
+2            361       325       765
+3            101        84       730
+Ky vong:
+ [[216.5 121.  336.5]
+ [444.5 248.4 691.1]
+ [466.1 260.4 724.5]
+ [293.9 164.2 456.9]]
+% hang:
+ Target   Dropout  Enrolled  Graduate
+cluster                             
+0           82.2       9.9       7.9
+1           29.3      23.0      47.8
+2           24.9      22.4      52.7
+3           11.0       9.2      79.8
+Phan du hieu chinh:
+ Target   Dropout  Enrolled  Graduate
+cluster                             
+0          30.24     -5.88    -23.73
+1          -2.75      5.88     -1.95
+2          -7.21      5.39      2.59
+3         -15.33     -7.76     20.28
+Dropout: [(0, 82.2, [np.float64(79.1), np.float64(84.9)], np.float64(2.56)), (1, 29.3, [np.float64(26.9), np.float64(31.7)], np.float64(0.91)), (2, 24.9, [np.float64(22.7), np.float64(27.2)], np.float64(0.77)), (3, 11.0, [np.float64(9.2), np.float64(13.2)], np.float64(0.34))]
+Permutation: max chi2 under H0 = 24.3 p = 0.0004997501249375312
+
+Hau nghiem:
+                var      chi2  dof       p       V
+0           Gender  256.9477    3  0.0000  0.2410
+1        Age group  772.0376    6  0.0000  0.2954
+2    International    3.3157    3  0.3455  0.0274
+3  Daytime/evening  280.3926    3  0.0000  0.2518
+HK2 ty le dat: [0.021 0.737 0.763 0.853] Tuoi TB: [26.2 26.4 20.9 20. ] % nam: [55.3 40.7 30.8 18.9]
+
+Vi du: khoang cach toi medoid = [0.3489 0.2966 0.2249 0.3313] -> cum 2
+
+Da luu: F:\image_restoration-main\learning_analytics\rq2\outputs_equal

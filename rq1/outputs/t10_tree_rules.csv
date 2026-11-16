@@ -1,0 +1,7 @@
+﻿rule,persona,n,purity
+VisITedResources ≤ 35.5 VÀ raisedhands ≤ 41.0,0,151,1.0
+VisITedResources ≤ 35.5 VÀ raisedhands > 41.0,1,18,0.4444444444444444
+VisITedResources > 35.5 VÀ Discussion ≤ 50.5 VÀ raisedhands ≤ 22.5,1,34,0.5882352941176471
+VisITedResources > 35.5 VÀ Discussion ≤ 50.5 VÀ raisedhands > 22.5,1,141,0.9219858156028369
+VisITedResources > 35.5 VÀ Discussion > 50.5 VÀ AnnouncementsView ≤ 29.5,1,18,0.6111111111111112
+VisITedResources > 35.5 VÀ Discussion > 50.5 VÀ AnnouncementsView > 29.5,2,118,0.9576271186440678

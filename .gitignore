@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+~$*
+.DS_Store
+# Du lieu goc khong dua len repo
+*.zip
+xAPI-Edu-Data.csv
+data.csv
+studentVle.csv

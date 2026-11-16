@@ -1,0 +1,217 @@
+<title>Radar Cảnh báo Học tập</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Bố cục: thanh đầu + 2 cột (nhập liệu | kết quả), xếp 1 cột trên điện thoại. Kết quả: tóm tắt → ma trận → hành động */
+:root {
+  --bg: #f3f5f8; --panel: #ffffff; --ink: #172235; --muted: #5b6678; --line: #dde3ec; --accent: #2f5d8a; --accent-soft: #e4edf6;
+  --crit: #c0392b; --crit-bg: #fbe4e1; --high: #d4761c; --high-bg: #fcebd9; --watch: #b08a10; --watch-bg: #fbf2d3; --ok: #2e8b62; --ok-bg: #dff3e9;
+  --f-ui: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif; --f-data: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1520; --panel: #172030; --ink: #e6ecf5; --muted: #9aa7ba; --line: #2a3648; --accent: #7fb0e0; --accent-soft: #1d2b3f;
+  --crit: #ff7b6b; --crit-bg: #3a1d1b; --high: #f0a35a; --high-bg: #3a2817; --watch: #e5c457; --watch-bg: #342d14; --ok: #5fcf9b; --ok-bg: #16332a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1520; --panel: #172030; --ink: #e6ecf5; --muted: #9aa7ba; --line: #2a3648; --accent: #7fb0e0; --accent-soft: #1d2b3f;
+  --crit: #ff7b6b; --crit-bg: #3a1d1b; --high: #f0a35a; --high-bg: #3a2817; --watch: #e5c457; --watch-bg: #342d14; --ok: #5fcf9b; --ok-bg: #16332a; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-ui); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 18px }
+header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between }
+h1 { font-size: 1.6rem; margin: 0; letter-spacing: -.01em; text-wrap: balance }
+.sub { color: var(--muted); margin: 2px 0 0; max-width: 68ch }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.presets span { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted) }
+button { font: inherit; cursor: pointer }
+.chipbtn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: .88rem }
+.chipbtn:hover, .chipbtn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft) }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.grid { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 18px; align-items: start }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr) } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; min-width: 0 }
+.panel h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 12px; font-weight: 600 }
+.panel h2 b { color: var(--accent); font-weight: 700 }
+fieldset { border: 0; padding: 0; margin: 0 0 18px; display: grid; gap: 12px }
+.row { display: grid; gap: 4px }
+.row label { display: flex; justify-content: space-between; gap: 8px; font-size: .9rem }
+.row output, .val { font-family: var(--f-data); font-size: .82rem; color: var(--accent); font-variant-numeric: tabular-nums }
+input[type=range] { width: 100%; accent-color: var(--accent) }
+select, input[type=number] { width: 100%; font: inherit; font-size: .9rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink) }
+.hint { font-size: .78rem; color: var(--muted); margin: -4px 0 0 }
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+@media (max-width: 620px) { .summary { grid-template-columns: minmax(0, 1fr) } }
+.tile { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; min-width: 0 }
+.tile .k { font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted) }
+.tile .v { font-size: 1.05rem; font-weight: 700; line-height: 1.3 }
+.tile .m { font-size: .82rem; color: var(--muted) }
+.tile.level { border-width: 2px }
+.lv-1 { border-color: var(--crit); background: var(--crit-bg) } .lv-1 .v { color: var(--crit) }
+.lv-2 { border-color: var(--high); background: var(--high-bg) } .lv-2 .v { color: var(--high) }
+.lv-3 { border-color: var(--watch); background: var(--watch-bg) } .lv-3 .v { color: var(--watch) }
+.lv-4 { border-color: var(--ok); background: var(--ok-bg) } .lv-4 .v { color: var(--ok) }
+.big { font-family: var(--f-data); font-size: 2rem; font-weight: 600; font-variant-numeric: tabular-nums }
+.conf { display: inline-block; font-size: .72rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted) }
+.conf.low { border-color: var(--high); color: var(--high) }
+.matrix-wrap { overflow-x: auto }
+table.matrix { border-collapse: separate; border-spacing: 4px; width: 100%; min-width: 520px; font-size: .82rem }
+.matrix th { font-weight: 600; color: var(--muted); text-align: center; padding: 4px; font-size: .76rem }
+.matrix th.rowh { text-align: left; white-space: nowrap }
+.matrix td { text-align: center; border-radius: 8px; padding: 8px 4px; font-family: var(--f-data); font-variant-numeric: tabular-nums; border: 2px solid transparent }
+.matrix td small { display: block; font-family: var(--f-ui); color: var(--muted); font-size: .68rem }
+.matrix td.on { border-color: var(--ink); box-shadow: 0 0 0 2px var(--panel) inset }
+.c-1 { background: var(--crit-bg) } .c-2 { background: var(--high-bg) } .c-3 { background: var(--watch-bg) } .c-4 { background: var(--ok-bg) }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; flex-wrap: wrap }
+.tab { border: 0; background: transparent; color: var(--muted); padding: 8px 12px; border-bottom: 2px solid transparent; font-size: .9rem }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600 }
+.actions { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none }
+.actions li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start }
+.actions .dot { width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: .75rem; font-weight: 700 }
+.why { margin-top: 14px; font-size: .84rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 10px }
+.why code { font-family: var(--f-data); font-size: .8rem; color: var(--ink) }
+.foot { font-size: .78rem; color: var(--muted); max-width: 90ch }
+@media (prefers-reduced-motion: no-preference) { .tile, .matrix td { transition: background-color .25s, border-color .25s } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Radar Cảnh báo Học tập</h1>
+      <p class="sub">Nhập dữ liệu 5 tuần đầu của một sinh viên. Hệ thống gán Behavior Persona (luồng 1) và Risk Profile (luồng 2) theo centroid học từ 24.815 lượt đăng ký OULAD, rồi kích hoạt luật can thiệp.</p>
+    </div>
+    <div class="presets" role="group" aria-label="Sinh viên mẫu">
+      <span>Sinh viên mẫu</span>
+      <button class="chipbtn" data-preset="0" type="button">An – rút lui, bỏ bài sớm</button>
+      <button class="chipbtn" data-preset="1" type="button">Bình – thuận lợi nhưng vắng</button>
+      <button class="chipbtn" data-preset="2" type="button">Chi – chăm nhưng hụt bài</button>
+      <button class="chipbtn" data-preset="3" type="button">Dũng – ổn định</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <form class="panel" id="f" autocomplete="off">
+      <h2><b>Luồng 1</b> · Hành vi VLE (phân vị trong lớp)</h2>
+      <fieldset id="beh"></fieldset>
+      <p class="hint">Phân vị 30 nghĩa là cao hơn 30% sinh viên cùng lớp học phần. Hành vi được so trong lớp để loại ảnh hưởng của thiết kế môn học.</p>
+      <h2 style="margin-top:18px"><b>Luồng 2</b> · Học thuật &amp; hoàn cảnh</h2>
+      <fieldset id="risk">
+        <div class="row"><label for="imd">Chỉ số IMD khu vực sống</label>
+          <select id="imd"></select></div>
+        <div class="row"><label for="edu">Trình độ học vấn trước đó</label>
+          <select id="edu"><option value="0">Không có bằng cấp</option><option value="1">Dưới A Level</option><option value="2">A Level hoặc tương đương</option><option value="3">Bằng đại học</option><option value="4">Sau đại học</option></select></div>
+        <div class="row"><label for="prev">Số lần đã học học phần này <output id="prevo"></output></label><input id="prev" type="range" min="0" max="3" step="1"></div>
+        <div class="row"><label for="cred">Tín chỉ đăng ký</label><select id="cred"><option>30</option><option>60</option><option>90</option><option>120</option><option>180</option><option>240</option></select></div>
+        <div class="row"><label for="reg">Đăng ký trước khai giảng <output id="rego"></output></label><input id="reg" type="range" min="0" max="200" step="1"></div>
+        <div class="row"><label for="sub">Tỷ lệ nộp bài đánh giá có hạn ≤ ngày 35 <output id="subo"></output></label><input id="sub" type="range" min="0" max="100" step="5"></div>
+        <div class="row"><label for="score">Điểm trung bình các bài đó (bài không nộp = 0) <output id="scoreo"></output></label><input id="score" type="range" min="0" max="100" step="1"></div>
+        <div class="row"><label for="style">Phong cách học (tỷ trọng hoạt động nổi trội)</label>
+          <select id="style"><option value="-1">Chưa xác định</option><option value="2">Content Consumer – chủ yếu đọc nội dung</option><option value="0">Social Learner – chủ yếu thảo luận</option><option value="1">Self-tester – chủ yếu làm quiz</option></select></div>
+      </fieldset>
+    </form>
+
+    <section class="panel" aria-live="polite">
+      <h2>Kết quả phân loại</h2>
+      <div class="summary">
+        <div class="tile level" id="tLevel"><span class="k">Mức ưu tiên</span><span class="v" id="lvName"></span><span class="big" id="lvRate"></span><span class="m" id="lvN"></span></div>
+        <div class="tile"><span class="k">Behavior Persona</span><span class="v" id="pName"></span><span class="m" id="pDesc"></span><span id="pConf" class="conf"></span></div>
+        <div class="tile"><span class="k">Risk Profile</span><span class="v" id="rName"></span><span class="m" id="rDesc"></span><span id="rConf" class="conf"></span></div>
+      </div>
+
+      <h2 style="margin-top:20px">Ma trận Persona × Risk · tỷ lệ Withdrawn/Fail thực tế</h2>
+      <div class="matrix-wrap"><table class="matrix" id="mx"></table></div>
+
+      <h2 style="margin-top:20px">Hành động trên Dashboard</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" type="button" data-view="sv" aria-selected="true">Sinh viên</button>
+        <button class="tab" role="tab" type="button" data-view="gv" aria-selected="false">Giảng viên</button>
+        <button class="tab" role="tab" type="button" data-view="cv" aria-selected="false">Cố vấn học tập</button>
+      </div>
+      <ul class="actions" id="acts"></ul>
+      <p class="why" id="why"></p>
+    </section>
+  </div>
+  <p class="foot">Dữ liệu: Open University Learning Analytics Dataset (Kuzilek, Hlosta &amp; Zdrahal, 2017; CC-BY 4.0). Tỷ lệ trong ma trận là tần suất quan sát trên dữ liệu huấn luyện, dùng để phân tầng ưu tiên, không phải chẩn đoán cho cá nhân. Mô hình không dùng giới tính, tuổi, khuyết tật hay vùng.</p>
+</div>
+
+<script>
+const M = {"cutoff_day":35,"behavior_features":["content","forum","quiz","homepage","active_days","prestart_clicks"],"risk_features":["imd","education","prev_attempts","credits_log","reg_lead_days","early_score","early_submit_rate"],"behavior_centroids_z":[[-1.7549,-1.5416,-1.2187,-1.7891,-1.3173,-1.0201],[-0.0267,-0.2045,-0.1621,-0.1376,-0.4133,-0.2948],[0.6543,0.7862,0.622,0.7959,0.9503,0.7064]],"risk_centroids_z":[[-0.1932,-0.1986,0.0021,-0.0959,-0.0222,-2.0087,-2.5335],[-0.1445,-0.1733,2.3746,0.5612,-0.0214,0.1581,0.3216],[0.0586,-0.1453,-0.2987,0.0364,1.4715,0.2261,0.3237],[-0.7108,-0.399,-0.3598,0.0553,-0.4524,0.2173,0.3714],[0.7915,0.6279,-0.337,-0.2463,-0.4734,0.3961,0.3345]],"risk_mean":[4.3234,1.7979,0.1705,4.2986,67.6859,65.5751,0.8808],"risk_std":[2.7594,0.7552,0.4726,0.4079,46.4857,30.0165,0.3041],"cell_at_risk":[[0.9567,0.7446,0.6237,0.6398,0.5221],[0.8276,0.5697,0.458,0.5056,0.3489],[0.6028,0.4015,0.2504,0.3001,0.1814]],"cell_n":[[1641,603,287,533,429],[1102,1299,2024,3592,3468],[214,807,2336,3056,3424]],"persona_at_risk":[0.791010592613799,0.48802786242925555,0.2618684558300295],"risk_at_risk":[0.8829895164017585,0.5585086747877446,0.36389068216053366,0.4280740843893608,0.28069935801120066],"base_rate":0.44102357445093693,"style_shares":[[0.27,0.44,0.08,0.21],[0.31,0.15,0.37,0.17],[0.54,0.15,0.09,0.23]],"style_at_risk":[0.345,0.418,0.457],"check":{"persona":0.9999597017932702,"risk":0.9997582107596212},"behavior_pct_to_z":{"content":[-5.7162,-3.7163,-3.2548,-2.7465,-2.2777,-1.9684,-1.8494,-1.6691,-1.4493,-1.3222,-1.1727,-1.0922,-1.0024,-0.9263,-0.865,-0.7981,-0.7437,-0.6861,-0.6492,-0.5913,-0.5506,-0.5082,-0.485,-0.4517,-0.4161,-0.3792,-0.3544,-0.3216,-0.2941,-0.2631,-0.2394,-0.2082,-0.1857,-0.1615,-0.1372,-0.1077,-0.0866,-0.06,-0.0397,-0.0178,0.0015,0.0229,0.0453,0.0636,0.0874,0.1034,0.1269,0.1428,0.1644,0.1801,0.1978,0.2179,0.2363,0.2554,0.2728,0.2894,0.3082,0.3258,0.3425,0.3605,0.3745,0.3916,0.409,0.4266,0.4435,0.4599,0.4768,0.494,0.51,0.528,0.5444,0.5606,0.5781,0.5958,0.6124,0.6323,0.6509,0.6695,0.6888,0.7083,0.7307,0.7504,0.7744,0.795,0.8189,0.8425,0.8688,0.8962,0.9251,0.9586,0.9895,1.0234,1.0618,1.1016,1.1482,1.2024,1.2587,1.3306,1.428,1.5964,3.3857],"forum":[-2.9214,-2.7026,-2.3302,-2.1092,-2.02,-1.9485,-1.9012,-1.6942,-1.6245,-1.5277,-1.4652,-1.4594,-1.4507,-1.4402,-1.2424,-1.1112,-1.0535,-1.0535,-1.0535,-0.9964,-0.8941,-0.83,-0.7469,-0.6867,-0.6365,-0.5709,-0.5369,-0.4735,-0.4446,-0.4069,-0.3681,-0.3243,-0.2934,-0.2608,-0.2318,-0.1882,-0.1566,-0.1328,-0.0938,-0.0619,-0.0392,-0.0104,0.0132,0.0353,0.0612,0.0863,0.1082,0.1334,0.1535,0.174,0.1944,0.2208,0.2364,0.2582,0.2793,0.3002,0.3222,0.3399,0.3631,0.3826,0.4022,0.4198,0.4377,0.4579,0.4758,0.4954,0.5137,0.5341,0.5556,0.5762,0.5979,0.618,0.6366,0.6562,0.678,0.7002,0.722,0.7459,0.767,0.7883,0.8104,0.8329,0.8572,0.8831,0.9081,0.9383,0.9659,0.9978,1.0332,1.0641,1.1018,1.1454,1.1852,1.2361,1.2954,1.369,1.4536,1.558,1.6875,1.9238,2.9216],"quiz":[-3.1262,-2.6385,-2.0006,-1.6819,-1.6819,-1.646,-1.6001,-1.6001,-1.4757,-1.4123,-1.3298,-1.3083,-1.2695,-1.2626,-1.0032,-1.0032,-0.9938,-0.8804,-0.8804,-0.8804,-0.86,-0.8151,-0.8151,-0.8151,-0.7857,-0.6188,-0.5035,-0.5035,-0.4789,-0.4236,-0.4236,-0.4236,-0.4236,-0.4236,-0.4236,-0.3696,-0.3601,-0.3276,-0.2945,-0.2925,-0.223,-0.2156,-0.1681,-0.0732,0.0,0.0,0.0,0.0224,0.0496,0.0651,0.0701,0.1275,0.1493,0.181,0.192,0.2246,0.2647,0.2795,0.3037,0.3337,0.3445,0.371,0.3916,0.4173,0.4389,0.4613,0.4686,0.4807,0.5009,0.5213,0.5443,0.5654,0.5825,0.5905,0.614,0.6389,0.6697,0.6846,0.7187,0.7486,0.7816,0.7861,0.831,0.8729,0.9006,0.9425,0.9767,1.0045,1.0373,1.0823,1.1365,1.1955,1.2535,1.3293,1.4089,1.4968,1.606,1.7138,1.8875,2.2836,6.7239],"homepage":[-4.5431,-3.4594,-2.9105,-2.5651,-2.2633,-1.993,-1.7523,-1.6159,-1.4533,-1.3441,-1.2412,-1.1519,-1.066,-1.0079,-0.9405,-0.8852,-0.8283,-0.772,-0.7297,-0.6819,-0.6357,-0.5949,-0.5563,-0.5149,-0.4899,-0.4468,-0.4188,-0.3831,-0.3622,-0.3248,-0.2929,-0.2689,-0.2475,-0.2192,-0.1946,-0.1744,-0.1488,-0.1203,-0.1013,-0.0763,-0.0547,-0.0268,-0.0055,0.0156,0.0358,0.0576,0.0786,0.0968,0.12,0.1359,0.1583,0.1809,0.1981,0.2198,0.2364,0.2494,0.2712,0.2921,0.3135,0.3343,0.3542,0.3702,0.3864,0.4031,0.4237,0.4447,0.4652,0.485,0.5055,0.5249,0.5438,0.5657,0.5853,0.6055,0.6218,0.6421,0.6638,0.6883,0.7091,0.7323,0.7552,0.7795,0.8029,0.8268,0.8535,0.8793,0.9045,0.936,0.9723,1.0082,1.0496,1.0927,1.1318,1.1802,1.2363,1.3043,1.3787,1.4799,1.6173,1.8581,3.7296],"active_days":[-2.0081,-1.7804,-1.6842,-1.5985,-1.5062,-1.4355,-1.3999,-1.3531,-1.2936,-1.2504,-1.2337,-1.1853,-1.1371,-1.1122,-1.1008,-1.0584,-1.0194,-0.9971,-0.9691,-0.9327,-0.9126,-0.8803,-0.8592,-0.8263,-0.791,-0.7742,-0.7343,-0.7122,-0.6812,-0.6558,-0.6143,-0.6064,-0.5742,-0.5555,-0.5203,-0.4962,-0.4847,-0.4513,-0.4425,-0.4022,-0.3785,-0.3602,-0.3235,-0.2883,-0.2767,-0.2591,-0.2306,-0.1793,-0.1648,-0.1496,-0.1243,-0.0982,-0.0527,-0.033,-0.018,0.0203,0.0488,0.084,0.0925,0.1329,0.1599,0.204,0.2156,0.2598,0.3009,0.3399,0.3627,0.3878,0.4459,0.472,0.4789,0.5264,0.5761,0.5934,0.6389,0.6894,0.7016,0.7637,0.7997,0.8324,0.8885,0.9387,0.9825,1.0157,1.061,1.1303,1.1782,1.2317,1.2845,1.3412,1.401,1.4758,1.5443,1.6317,1.7044,1.8023,1.9111,2.0199,2.1902,2.4615,4.4372],"prestart_clicks":[-2.4351,-2.1341,-2.0732,-2.0059,-1.8991,-1.7228,-1.6621,-1.5565,-1.5483,-1.5251,-1.4492,-1.4337,-1.3564,-1.3564,-1.2614,-1.2614,-1.253,-1.253,-1.2411,-1.1847,-1.1739,-1.0973,-0.9662,-0.9174,-0.8648,-0.7914,-0.7423,-0.654,-0.6043,-0.5444,-0.4837,-0.4348,-0.3993,-0.3542,-0.3096,-0.2789,-0.233,-0.1918,-0.1613,-0.1261,-0.0935,-0.0705,-0.0336,-0.0101,0.0265,0.0541,0.0831,0.1076,0.1372,0.1638,0.1865,0.2143,0.2392,0.2708,0.2964,0.3192,0.3444,0.3685,0.3901,0.4182,0.4373,0.4573,0.4798,0.5027,0.5229,0.543,0.5679,0.5888,0.6096,0.6267,0.6481,0.6707,0.6935,0.7161,0.7424,0.7641,0.7879,0.8112,0.8319,0.8571,0.8837,0.9081,0.9322,0.9596,0.9888,1.0152,1.0452,1.0744,1.1056,1.1386,1.171,1.2108,1.2504,1.2921,1.3393,1.3927,1.466,1.5512,1.651,1.8213,2.9832]}};
+const BF = [["content","Click nội dung"],["forum","Click diễn đàn"],["quiz","Click quiz"],["homepage","Click trang chủ"],["active_days","Số ngày hoạt động"],["prestart_clicks","Click trước khai giảng"]];
+const PER = [{n:"B1 Disengaged Learners",vi:"Rút lui sớm, gần như vắng mặt trên VLE"},{n:"B2 Intermittent Engagers",vi:"Tương tác vừa, học theo đợt"},{n:"B3 Highly Engaged Learners",vi:"Tương tác cao, đều đặn, bắt đầu sớm"}];
+const RSK = [{n:"R1 Early-Assessment Non-submitters",s:"Bỏ lỡ đánh giá sớm",vi:"Không nộp bài đánh giá đầu tiên"},{n:"R2 Course Repeaters",s:"Học lại",vi:"Đang học lại học phần"},
+  {n:"R3 Early Planners",s:"Đăng ký sớm",vi:"Đăng ký sớm, chuẩn bị chủ động"},{n:"R4 Socio-economically Disadvantaged",s:"Bất lợi KT-XH",vi:"Khu vực thiếu thốn, đầu vào thấp hơn"},
+  {n:"R5 Socio-economically Advantaged",s:"Thuận lợi KT-XH",vi:"Khu vực thuận lợi, đầu vào cao"}];
+const LV = {1:"Khẩn cấp",2:"Cao",3:"Theo dõi",4:"Duy trì"};
+const level = r => r >= .6 ? 1 : r >= .45 ? 2 : r >= .3 ? 3 : 4;
+const PRESETS = [
+  {b:[8,10,5,6,8,10], imd:2, edu:1, prev:0, cred:"60", reg:30, sub:0, score:0, style:"-1"},
+  {b:[10,12,8,9,10,15], imd:8, edu:3, prev:0, cred:"60", reg:40, sub:100, score:80, style:"-1"},
+  {b:[80,85,70,80,85,75], imd:5, edu:2, prev:0, cred:"60", reg:120, sub:0, score:0, style:"0"},
+  {b:[65,60,55,70,70,60], imd:6, edu:2, prev:0, cred:"60", reg:60, sub:100, score:78, style:"1"}];
+
+const $ = id => document.getElementById(id);
+const beh = $("beh");
+BF.forEach(([k, lab]) => { beh.insertAdjacentHTML("beforeend", `<div class="row"><label for="b_${k}">${lab} <output id="o_${k}"></output></label><input id="b_${k}" type="range" min="0" max="100" step="1"></div>`); });
+const imdSel = $("imd"); ["0–10% (thiếu thốn nhất)","10–20%","20–30%","30–40%","40–50%","50–60%","60–70%","70–80%","80–90%","90–100% (thuận lợi nhất)"].forEach((t,i)=>imdSel.insertAdjacentHTML("beforeend",`<option value="${i}">${t}</option>`));
+
+function pctToZ(k, p) { const q = M.behavior_pct_to_z[k]; return q[Math.max(0, Math.min(100, Math.round(p)))]; }
+function nearest(x, C) { const d = C.map(c => Math.sqrt(c.reduce((s, v, j) => s + (v - x[j]) ** 2, 0))); const o = d.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]); return {i:o[0][1], margin: 1 - o[0][0]/o[1][0], second:o[1][1]}; }
+function read() {
+  const b = BF.map(([k]) => +$("b_"+k).value);
+  const raw = [+$("imd").value, +$("edu").value, +$("prev").value, Math.log(+$("cred").value), +$("reg").value, +$("score").value, +$("sub").value/100];
+  return {b, raw, style:+$("style").value};
+}
+const ACT = {
+  risk: [
+    {sv:"Nhắc hạn và hướng dẫn bài mẫu cho bài đánh giá tiếp theo", gv:"Danh sách SV chưa nộp bài đầu tiên kèm lý do cần xác minh", cv:"Gọi điện xác minh lý do không nộp; xem xét gia hạn có điều kiện"},
+    {sv:"Kế hoạch học lại: ôn phần kiến thức đã trượt lần trước", gv:"Chẩn đoán lỗ hổng từ lần học trước", cv:"Ghép mentor đã qua học phần; xem lại số tín chỉ đăng ký"},
+    {sv:"Giữ nhịp với lịch học đã lập", gv:"Không cần hành động riêng", cv:"Không cần hành động riêng"},
+    {sv:"Thông tin quỹ hỗ trợ, mượn thiết bị và lịch học linh hoạt", gv:"Cho phép hạn nộp linh hoạt khi có lý do hoàn cảnh", cv:"Kết nối dịch vụ hỗ trợ sinh viên; gắn nhãn hoàn cảnh"},
+    {sv:"Không cần hỗ trợ hoàn cảnh", gv:"Không cần hành động riêng", cv:"Không cần hành động riêng"}],
+  persona: [
+    {sv:"Lộ trình tái kết nối: micro-video 5–7 phút, mục tiêu nhỏ mỗi tuần, nhắc nhở cá nhân", gv:"SV vắng tương tác: gửi tin nhắn cá nhân, mời vào nhóm học", cv:"Theo dõi số ngày hoạt động hằng tuần"},
+    {sv:"Ổn định nhịp học: lịch học tuần cố định, nhắc trước hạn 3 ngày", gv:"Giao nhiệm vụ nhỏ có hạn rõ ràng", cv:"Rà soát lại sau 2 tuần"},
+    {sv:"Lộ trình mở rộng: học liệu nâng cao, mời làm peer-mentor", gv:"Đề cử điều phối thảo luận", cv:"Không cần hành động riêng"}],
+  style: {2:"Bổ sung quiz tự kiểm tra sau mỗi chủ đề", 0:"Yêu cầu trích dẫn học liệu trong bài đăng diễn đàn", 1:"Bổ sung câu hỏi thảo luận gắn với kết quả quiz"}
+};
+let view = "sv";
+function render() {
+  BF.forEach(([k]) => $("o_"+k).textContent = "P" + $("b_"+k).value);
+  $("prevo").textContent = $("prev").value + " lần"; $("rego").textContent = $("reg").value + " ngày";
+  $("subo").textContent = $("sub").value + "%"; $("scoreo").textContent = $("score").value + "/100";
+  const x = read();
+  const zb = BF.map(([k], j) => pctToZ(k, x.b[j]));
+  const zr = x.raw.map((v, j) => (v - M.risk_mean[j]) / M.risk_std[j]);
+  const p = nearest(zb, M.behavior_centroids_z), r = nearest(zr, M.risk_centroids_z);
+  const rate = M.cell_at_risk[p.i][r.i], n = M.cell_n[p.i][r.i]; let lv = level(rate);
+  const boundary = r.margin < .2 && level(M.cell_at_risk[p.i][r.second]) < lv;
+  if (boundary) lv -= 1;
+  $("tLevel").className = "tile level lv-" + lv; $("lvName").textContent = LV[lv] + (boundary ? " (nâng 1 bậc)" : "");
+  $("lvRate").textContent = Math.round(rate * 100) + "%"; $("lvN").textContent = `Withdrawn/Fail ở ô B${p.i+1} × R${r.i+1} (n = ${n.toLocaleString("vi-VN")}); mức chung ${Math.round(M.base_rate*100)}%`;
+  $("pName").textContent = PER[p.i].n; $("pDesc").textContent = PER[p.i].vi;
+  $("rName").textContent = RSK[r.i].n; $("rDesc").textContent = RSK[r.i].vi;
+  const cf = (el, m) => { el.textContent = m < .2 ? `Gần ranh giới · margin ${m.toFixed(2)}` : `Độ tin cậy · margin ${m.toFixed(2)}`; el.className = "conf" + (m < .2 ? " low" : ""); };
+  cf($("pConf"), p.margin); cf($("rConf"), r.margin);
+  let h = "<tr><th></th>" + RSK.map((s, j) => `<th>R${j+1}<br>${s.s}</th>`).join("") + "</tr>";
+  M.cell_at_risk.forEach((row, i) => { h += `<tr><th class="rowh">B${i+1}</th>` + row.map((v, j) => `<td class="c-${level(v)}${i===p.i&&j===r.i?" on":""}">${Math.round(v*100)}%<small>n=${M.cell_n[i][j].toLocaleString("vi-VN")}</small></td>`).join("") + "</tr>"; });
+  $("mx").innerHTML = h;
+  const items = [];
+  if (lv <= 2 && view === "cv") items.push(lv === 1 ? "Thẻ ĐỎ: liên hệ trong 48 giờ" : "Thẻ CAM: liên hệ trong 7 ngày");
+  if (lv === 3 && view === "cv") items.push("Thẻ VÀNG: rà soát sau 2 tuần, tự nâng ĐỎ nếu không cải thiện");
+  items.push(ACT.risk[r.i][view]); items.push(ACT.persona[p.i][view]);
+  if (x.style >= 0 && view !== "cv") items.push(ACT.style[x.style]);
+  if (p.margin < .2 && view === "gv") items.push("Persona gần ranh giới: xác nhận lại trước khi giao lộ trình");
+  $("acts").innerHTML = items.filter(t => !/^Không cần/.test(t) || items.length === 2).map((t, i) => `<li><span class="dot">${i+1}</span><span>${t}</span></li>`).join("");
+  $("why").innerHTML = `Vì sao: persona gần centroid <code>B${p.i+1}</code> nhất (khoảng cách chuẩn hóa trong lớp), hồ sơ gần centroid <code>R${r.i+1}</code> nhất. Persona riêng có tỷ lệ rủi ro ${Math.round(M.persona_at_risk[p.i]*100)}%, hồ sơ riêng ${Math.round(M.risk_at_risk[r.i]*100)}%; ô kết hợp ${Math.round(rate*100)}%.`;
+}
+function load(i) {
+  const s = PRESETS[i]; BF.forEach(([k], j) => $("b_"+k).value = s.b[j]);
+  $("imd").value = s.imd; $("edu").value = s.edu; $("prev").value = s.prev; $("cred").value = s.cred; $("reg").value = s.reg; $("sub").value = s.sub; $("score").value = s.score; $("style").value = s.style;
+  document.querySelectorAll("[data-preset]").forEach(b => b.setAttribute("aria-pressed", b.dataset.preset == i)); render();
+}
+document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => load(+b.dataset.preset)));
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { view = t.dataset.view; document.querySelectorAll(".tab").forEach(u => u.setAttribute("aria-selected", u === t)); render(); }));
+$("f").addEventListener("input", () => { document.querySelectorAll("[data-preset]").forEach(b => b.setAttribute("aria-pressed", "false")); render(); });
+$("f").addEventListener("submit", e => e.preventDefault());
+load(0);
+</script>

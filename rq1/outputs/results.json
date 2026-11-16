@@ -1,0 +1,1165 @@
+{
+ "n": 480,
+ "missing": 0,
+ "duplicates": 2,
+ "descriptives": [
+  {
+   "feature": "raisedhands",
+   "mean": 46.78,
+   "std": 30.78,
+   "min": 0.0,
+   "25%": 15.75,
+   "50%": 50.0,
+   "75%": 75.0,
+   "max": 100.0,
+   "skew": 0.03
+  },
+  {
+   "feature": "VisITedResources",
+   "mean": 54.8,
+   "std": 33.08,
+   "min": 0.0,
+   "25%": 20.0,
+   "50%": 65.0,
+   "75%": 84.0,
+   "max": 99.0,
+   "skew": -0.34
+  },
+  {
+   "feature": "AnnouncementsView",
+   "mean": 37.92,
+   "std": 26.61,
+   "min": 0.0,
+   "25%": 14.0,
+   "50%": 33.0,
+   "75%": 58.0,
+   "max": 98.0,
+   "skew": 0.4
+  },
+  {
+   "feature": "Discussion",
+   "mean": 43.28,
+   "std": 27.64,
+   "min": 1.0,
+   "25%": 20.0,
+   "50%": 39.0,
+   "75%": 70.0,
+   "max": 99.0,
+   "skew": 0.36
+  }
+ ],
+ "spearman": [
+  [
+   1.0,
+   0.66,
+   0.65,
+   0.34
+  ],
+  [
+   0.66,
+   1.0,
+   0.57,
+   0.21
+  ],
+  [
+   0.65,
+   0.57,
+   1.0,
+   0.4
+  ],
+  [
+   0.34,
+   0.21,
+   0.4,
+   1.0
+  ]
+ ],
+ "pca_var": [
+  0.6271,
+  0.2039,
+  0.0945,
+  0.0745
+ ],
+ "pca_loadings": [
+  [
+   0.875,
+   -0.2,
+   0.135,
+   -0.423
+  ],
+  [
+   0.831,
+   -0.354,
+   0.274,
+   0.334
+  ],
+  [
+   0.858,
+   0.012,
+   -0.509,
+   0.081
+  ],
+  [
+   0.568,
+   0.807,
+   0.161,
+   0.041
+  ]
+ ],
+ "k_selection": [
+  {
+   "k": 2,
+   "cost": 667.0932,
+   "silhouette": 0.3905,
+   "calinski_harabasz": 406.8454,
+   "davies_bouldin": 1.0122,
+   "bootstrap_ARI": 0.866,
+   "bootstrap_ARI_sd": 0.1413,
+   "min_jaccard": 0.9305,
+   "mean_jaccard": 0.9324,
+   "gmm_BIC": 4597.0614,
+   "min_cluster_n": 218
+  },
+  {
+   "k": 3,
+   "cost": 571.2878,
+   "silhouette": 0.3517,
+   "calinski_harabasz": 362.1683,
+   "davies_bouldin": 1.1019,
+   "bootstrap_ARI": 0.8144,
+   "bootstrap_ARI_sd": 0.0868,
+   "min_jaccard": 0.8375,
+   "mean_jaccard": 0.8755,
+   "gmm_BIC": 4454.8429,
+   "min_cluster_n": 128
+  },
+  {
+   "k": 4,
+   "cost": 521.4625,
+   "silhouette": 0.3101,
+   "calinski_harabasz": 298.5171,
+   "davies_bouldin": 1.2654,
+   "bootstrap_ARI": 0.614,
+   "bootstrap_ARI_sd": 0.1665,
+   "min_jaccard": 0.4609,
+   "mean_jaccard": 0.6441,
+   "gmm_BIC": 4304.5255,
+   "min_cluster_n": 79
+  },
+  {
+   "k": 5,
+   "cost": 473.2544,
+   "silhouette": 0.3196,
+   "calinski_harabasz": 300.0604,
+   "davies_bouldin": 1.1661,
+   "bootstrap_ARI": 0.7421,
+   "bootstrap_ARI_sd": 0.0878,
+   "min_jaccard": 0.7036,
+   "mean_jaccard": 0.7803,
+   "gmm_BIC": 4316.3047,
+   "min_cluster_n": 63
+  },
+  {
+   "k": 6,
+   "cost": 450.0771,
+   "silhouette": 0.3254,
+   "calinski_harabasz": 281.1906,
+   "davies_bouldin": 1.1221,
+   "bootstrap_ARI": 0.7011,
+   "bootstrap_ARI_sd": 0.069,
+   "min_jaccard": 0.2953,
+   "mean_jaccard": 0.6849,
+   "gmm_BIC": 4353.6707,
+   "min_cluster_n": 37
+  },
+  {
+   "k": 7,
+   "cost": 426.94,
+   "silhouette": 0.3048,
+   "calinski_harabasz": 264.9149,
+   "davies_bouldin": 1.1664,
+   "bootstrap_ARI": 0.6071,
+   "bootstrap_ARI_sd": 0.0746,
+   "min_jaccard": 0.3806,
+   "mean_jaccard": 0.6122,
+   "gmm_BIC": 4367.3219,
+   "min_cluster_n": 38
+  },
+  {
+   "k": 8,
+   "cost": 409.9246,
+   "silhouette": 0.2636,
+   "calinski_harabasz": 242.2194,
+   "davies_bouldin": 1.2545,
+   "bootstrap_ARI": 0.5655,
+   "bootstrap_ARI_sd": 0.063,
+   "min_jaccard": 0.3814,
+   "mean_jaccard": 0.583,
+   "gmm_BIC": 4446.9667,
+   "min_cluster_n": 49
+  }
+ ],
+ "k_silhouette": 2,
+ "k_db": 2,
+ "k_bic": 4,
+ "k_stab": 2,
+ "K": 3,
+ "persona_names": [
+  "Trầm mặc / Thụ động",
+  "Tự học thầm lặng",
+  "Chủ động toàn diện"
+ ],
+ "medoid_rows": [
+  35,
+  68,
+  446
+ ],
+ "personas": [
+  {
+   "id": 0,
+   "name": "Trầm mặc / Thụ động",
+   "n": 179,
+   "pct": 37.291666666666664,
+   "medoid_row": 35,
+   "medoid": {
+    "raisedhands": 10.0,
+    "VisITedResources": 12.0,
+    "AnnouncementsView": 17.0,
+    "Discussion": 30.0
+   },
+   "mean": {
+    "raisedhands": 15.938547486033519,
+    "VisITedResources": 17.932960893854748,
+    "AnnouncementsView": 17.379888268156424,
+    "Discussion": 33.977653631284916
+   },
+   "median": {
+    "raisedhands": 12.0,
+    "VisITedResources": 13.0,
+    "AnnouncementsView": 12.0,
+    "Discussion": 30.0
+   },
+   "z": {
+    "raisedhands": -1.002904605940789,
+    "VisITedResources": -1.115580695293465,
+    "AnnouncementsView": -0.772616635414737,
+    "Discussion": -0.33705324541884474
+   }
+  },
+  {
+   "id": 1,
+   "name": "Tự học thầm lặng",
+   "n": 173,
+   "pct": 36.041666666666664,
+   "medoid_row": 68,
+   "medoid": {
+    "raisedhands": 70.0,
+    "VisITedResources": 69.0,
+    "AnnouncementsView": 35.0,
+    "Discussion": 30.0
+   },
+   "mean": {
+    "raisedhands": 58.97687861271676,
+    "VisITedResources": 75.55491329479769,
+    "AnnouncementsView": 37.39306358381503,
+    "Discussion": 29.346820809248555
+   },
+   "median": {
+    "raisedhands": 69.0,
+    "VisITedResources": 81.0,
+    "AnnouncementsView": 35.0,
+    "Discussion": 28.0
+   },
+   "z": {
+    "raisedhands": 0.3968459165749208,
+    "VisITedResources": 0.628133256779661,
+    "AnnouncementsView": -0.019774906489893836,
+    "Discussion": -0.5047827699280414
+   }
+  },
+  {
+   "id": 2,
+   "name": "Chủ động toàn diện",
+   "n": 128,
+   "pct": 26.666666666666668,
+   "medoid_row": 446,
+   "medoid": {
+    "raisedhands": 77.0,
+    "VisITedResources": 82.0,
+    "AnnouncementsView": 74.0,
+    "Discussion": 79.0
+   },
+   "mean": {
+    "raisedhands": 73.40625,
+    "VisITedResources": 78.296875,
+    "AnnouncementsView": 67.3515625,
+    "Discussion": 75.1328125
+   },
+   "median": {
+    "raisedhands": 77.0,
+    "VisITedResources": 81.0,
+    "AnnouncementsView": 72.0,
+    "Discussion": 80.0
+   },
+   "z": {
+    "raisedhands": 0.8661373507495309,
+    "VisITedResources": 0.7111085237081947,
+    "AnnouncementsView": 1.1071830981405433,
+    "Discussion": 1.1535933603712845
+   }
+  }
+ ],
+ "kruskal": [
+  {
+   "feature": "raisedhands",
+   "H": 289.2359,
+   "p": 0.0,
+   "epsilon_sq": 0.6022
+  },
+  {
+   "feature": "VisITedResources",
+   "H": 308.0475,
+   "p": 0.0,
+   "epsilon_sq": 0.6416
+  },
+  {
+   "feature": "AnnouncementsView",
+   "H": 257.0533,
+   "p": 0.0,
+   "epsilon_sq": 0.5347
+  },
+  {
+   "feature": "Discussion",
+   "H": 210.6903,
+   "p": 0.0,
+   "epsilon_sq": 0.4375
+  }
+ ],
+ "pairwise": [
+  {
+   "feature": "raisedhands",
+   "pair": "P1–P2",
+   "p_bonf": 0.0,
+   "r_rb": 0.8569
+  },
+  {
+   "feature": "raisedhands",
+   "pair": "P1–P3",
+   "p_bonf": 0.0,
+   "r_rb": 0.9614
+  },
+  {
+   "feature": "raisedhands",
+   "pair": "P2–P3",
+   "p_bonf": 0.0,
+   "r_rb": 0.3668
+  },
+  {
+   "feature": "VisITedResources",
+   "pair": "P1–P2",
+   "p_bonf": 0.0,
+   "r_rb": 0.9541
+  },
+  {
+   "feature": "VisITedResources",
+   "pair": "P1–P3",
+   "p_bonf": 0.0,
+   "r_rb": 0.9605
+  },
+  {
+   "feature": "VisITedResources",
+   "pair": "P2–P3",
+   "p_bonf": 1.0,
+   "r_rb": 0.0417
+  },
+  {
+   "feature": "AnnouncementsView",
+   "pair": "P1–P2",
+   "p_bonf": 0.0,
+   "r_rb": 0.5888
+  },
+  {
+   "feature": "AnnouncementsView",
+   "pair": "P1–P3",
+   "p_bonf": 0.0,
+   "r_rb": 0.9437
+  },
+  {
+   "feature": "AnnouncementsView",
+   "pair": "P2–P3",
+   "p_bonf": 0.0,
+   "r_rb": 0.7076
+  },
+  {
+   "feature": "Discussion",
+   "pair": "P1–P2",
+   "p_bonf": 1.0,
+   "r_rb": -0.0454
+  },
+  {
+   "feature": "Discussion",
+   "pair": "P1–P3",
+   "p_bonf": 0.0,
+   "r_rb": 0.7927
+  },
+  {
+   "feature": "Discussion",
+   "pair": "P2–P3",
+   "p_bonf": 0.0,
+   "r_rb": 0.9354
+  }
+ ],
+ "silhouette": 0.3517314199185409,
+ "silhouette_by_cluster": [
+  [
+   0.43933328695807333,
+   0.0111731843575419
+  ],
+  [
+   0.2133116636582905,
+   0.12716763005780346
+  ],
+  [
+   0.4163086358009396,
+   0.0
+  ]
+ ],
+ "stability": {
+  "bootstrap_ARI": 0.8062470389374954,
+  "bootstrap_ARI_sd": 0.10425854504700295,
+  "jaccard": [
+   0.9242651540220729,
+   0.8299028559070553,
+   0.8544104894616429
+  ]
+ },
+ "margin": {
+  "mean": 0.4912194198565629,
+  "share_below_0_2": 0.18125,
+  "by_cluster": [
+   0.09497206703910614,
+   0.2543352601156069,
+   0.203125
+  ]
+ },
+ "algorithms": [
+  {
+   "algorithm": "K-Medoids (chính)",
+   "silhouette": 0.3517,
+   "calinski_harabasz": 362.1683,
+   "davies_bouldin": 1.1019,
+   "ARI_vs_main": 1.0,
+   "cramers_V_Class": 0.5058,
+   "sizes": [
+    179,
+    173,
+    128
+   ]
+  },
+  {
+   "algorithm": "K-Means",
+   "silhouette": 0.3606,
+   "calinski_harabasz": 368.9354,
+   "davies_bouldin": 1.0963,
+   "ARI_vs_main": 0.8542,
+   "cramers_V_Class": 0.4961,
+   "sizes": [
+    189,
+    153,
+    138
+   ]
+  },
+  {
+   "algorithm": "GMM",
+   "silhouette": 0.3306,
+   "calinski_harabasz": 325.0074,
+   "davies_bouldin": 1.1525,
+   "ARI_vs_main": 0.7305,
+   "cramers_V_Class": 0.4865,
+   "sizes": [
+    165,
+    185,
+    130
+   ]
+  },
+  {
+   "algorithm": "Hierarchical (Ward)",
+   "silhouette": 0.3093,
+   "calinski_harabasz": 306.9463,
+   "davies_bouldin": 1.23,
+   "ARI_vs_main": 0.6339,
+   "cramers_V_Class": 0.484,
+   "sizes": [
+    144,
+    185,
+    151
+   ]
+  }
+ ],
+ "algorithm_profiles": [
+  {
+   "algorithm": "K-Means",
+   "n": 189,
+   "raisedhands": 18.0,
+   "VisITedResources": 18.8,
+   "AnnouncementsView": 17.4,
+   "Discussion": 34.5,
+   "best_match": "P1 Trầm mặc / Thụ động",
+   "jaccard": 0.93
+  },
+  {
+   "algorithm": "K-Means",
+   "n": 153,
+   "raisedhands": 58.5,
+   "VisITedResources": 78.1,
+   "AnnouncementsView": 38.8,
+   "Discussion": 26.2,
+   "best_match": "P2 Tự học thầm lặng",
+   "jaccard": 0.86
+  },
+  {
+   "algorithm": "K-Means",
+   "n": 138,
+   "raisedhands": 73.2,
+   "VisITedResources": 78.2,
+   "AnnouncementsView": 65.0,
+   "Discussion": 74.3,
+   "best_match": "P3 Chủ động toàn diện",
+   "jaccard": 0.93
+  },
+  {
+   "algorithm": "GMM",
+   "n": 165,
+   "raisedhands": 17.1,
+   "VisITedResources": 14.2,
+   "AnnouncementsView": 17.1,
+   "Discussion": 35.4,
+   "best_match": "P1 Trầm mặc / Thụ động",
+   "jaccard": 0.87
+  },
+  {
+   "algorithm": "GMM",
+   "n": 185,
+   "raisedhands": 55.3,
+   "VisITedResources": 72.9,
+   "AnnouncementsView": 39.9,
+   "Discussion": 27.2,
+   "best_match": "P2 Tự học thầm lặng",
+   "jaccard": 0.8
+  },
+  {
+   "algorithm": "GMM",
+   "n": 130,
+   "raisedhands": 72.3,
+   "VisITedResources": 80.5,
+   "AnnouncementsView": 61.6,
+   "Discussion": 76.1,
+   "best_match": "P3 Chủ động toàn diện",
+   "jaccard": 0.79
+  },
+  {
+   "algorithm": "Hierarchical (Ward)",
+   "n": 144,
+   "raisedhands": 13.0,
+   "VisITedResources": 13.5,
+   "AnnouncementsView": 15.8,
+   "Discussion": 30.4,
+   "best_match": "P1 Trầm mặc / Thụ động",
+   "jaccard": 0.8
+  },
+  {
+   "algorithm": "Hierarchical (Ward)",
+   "n": 185,
+   "raisedhands": 54.1,
+   "VisITedResources": 70.0,
+   "AnnouncementsView": 37.4,
+   "Discussion": 27.7,
+   "best_match": "P2 Tự học thầm lặng",
+   "jaccard": 0.73
+  },
+  {
+   "algorithm": "Hierarchical (Ward)",
+   "n": 151,
+   "raisedhands": 70.1,
+   "VisITedResources": 75.5,
+   "AnnouncementsView": 59.7,
+   "Discussion": 74.7,
+   "best_match": "P3 Chủ động toàn diện",
+   "jaccard": 0.75
+  }
+ ],
+ "replication": {
+  "rows": [
+   "P1 Trầm mặc / Thụ động",
+   "P2 Tự học thầm lặng",
+   "P3 Chủ động toàn diện"
+  ],
+  "cols": [
+   "K-Means",
+   "GMM",
+   "Hierarchical (Ward)",
+   "Bootstrap Jaccard (K-Medoids)"
+  ],
+  "values": [
+   [
+    0.927,
+    0.87,
+    0.804,
+    0.924
+   ],
+   [
+    0.863,
+    0.799,
+    0.729,
+    0.83
+   ],
+   [
+    0.928,
+    0.792,
+    0.755,
+    0.854
+   ]
+  ]
+ },
+ "sensitivity": [
+  {
+   "preprocessing": "Standard (z-score) – chính",
+   "silhouette_own": 0.3517,
+   "ARI_vs_main": 1.0,
+   "agreement": 1.0,
+   "J_P1": 1.0,
+   "J_P2": 1.0,
+   "J_P3": 1.0,
+   "cramers_V_Class": 0.5058
+  },
+  {
+   "preprocessing": "Min-Max [0,1]",
+   "silhouette_own": 0.3366,
+   "ARI_vs_main": 0.6607,
+   "agreement": 0.8708,
+   "J_P1": 0.8833,
+   "J_P2": 0.7062,
+   "J_P3": 0.7285,
+   "cramers_V_Class": 0.5159
+  },
+  {
+   "preprocessing": "Robust (median/IQR)",
+   "silhouette_own": 0.3288,
+   "ARI_vs_main": 0.6741,
+   "agreement": 0.8771,
+   "J_P1": 0.8889,
+   "J_P2": 0.7204,
+   "J_P3": 0.7365,
+   "cramers_V_Class": 0.508
+  },
+  {
+   "preprocessing": "log(1+x) + z-score",
+   "silhouette_own": 0.2758,
+   "ARI_vs_main": 0.6018,
+   "agreement": 0.8479,
+   "J_P1": 0.7637,
+   "J_P2": 0.6763,
+   "J_P3": 0.7805,
+   "cramers_V_Class": 0.5412
+  },
+  {
+   "preprocessing": "√x + z-score",
+   "silhouette_own": 0.3236,
+   "ARI_vs_main": 0.7637,
+   "agreement": 0.9125,
+   "J_P1": 0.9162,
+   "J_P2": 0.7892,
+   "J_P3": 0.8101,
+   "cramers_V_Class": 0.5164
+  }
+ ],
+ "sub": {
+  "thr_disc": 57.08779869382045,
+  "thr_res": 38.27515146987639,
+  "n": 28,
+  "pct": 5.833333333333333,
+  "by_persona": [
+   25,
+   0,
+   3
+  ],
+  "mean": {
+   "raisedhands": 20.535714285714285,
+   "VisITedResources": 16.035714285714285,
+   "AnnouncementsView": 18.571428571428573,
+   "Discussion": 81.14285714285714
+  },
+  "class_pct": [
+   67.85714285714286,
+   28.57142857142857,
+   3.571428571428571
+  ],
+  "absence_above7": 78.57142857142857,
+  "host": 0,
+  "host_rest_class_pct": [
+   62.98701298701299,
+   33.76623376623377,
+   3.2467532467532463
+  ],
+  "host_rest_n": 154,
+  "test_vs_host": {
+   "chi2": 2.0068360949395436,
+   "p": 0.36662415830869904,
+   "dof": 2,
+   "V": 0.10588377983461154
+  }
+ },
+ "tree": {
+  "cv_accuracy": 0.8895833333333333,
+  "cv_macro_f1": 0.8925852883575057,
+  "cv_kappa": 0.8322320262730978,
+  "train_accuracy": 0.9020833333333333,
+  "importances": {
+   "raisedhands": 0.069,
+   "VisITedResources": 0.498,
+   "AnnouncementsView": 0.063,
+   "Discussion": 0.37
+  },
+  "text": "|--- VisITedResources <= 35.5\n|   |--- raisedhands <= 41.0\n|   |   |--- class: 0\n|   |--- raisedhands >  41.0\n|   |   |--- class: 1\n|--- VisITedResources >  35.5\n|   |--- Discussion <= 50.5\n|   |   |--- raisedhands <= 22.5\n|   |   |   |--- class: 1\n|   |   |--- raisedhands >  22.5\n|   |   |   |--- class: 1\n|   |--- Discussion >  50.5\n|   |   |--- AnnouncementsView <= 29.5\n|   |   |   |--- class: 1\n|   |   |--- AnnouncementsView >  29.5\n|   |   |   |--- class: 2\n",
+  "rules": [
+   {
+    "rule": "VisITedResources ≤ 35.5 VÀ raisedhands ≤ 41.0",
+    "persona": 0,
+    "n": 151,
+    "purity": 1.0
+   },
+   {
+    "rule": "VisITedResources ≤ 35.5 VÀ raisedhands > 41.0",
+    "persona": 1,
+    "n": 18,
+    "purity": 0.4444444444444444
+   },
+   {
+    "rule": "VisITedResources > 35.5 VÀ Discussion ≤ 50.5 VÀ raisedhands ≤ 22.5",
+    "persona": 1,
+    "n": 34,
+    "purity": 0.5882352941176471
+   },
+   {
+    "rule": "VisITedResources > 35.5 VÀ Discussion ≤ 50.5 VÀ raisedhands > 22.5",
+    "persona": 1,
+    "n": 141,
+    "purity": 0.9219858156028369
+   },
+   {
+    "rule": "VisITedResources > 35.5 VÀ Discussion > 50.5 VÀ AnnouncementsView ≤ 29.5",
+    "persona": 1,
+    "n": 18,
+    "purity": 0.6111111111111112
+   },
+   {
+    "rule": "VisITedResources > 35.5 VÀ Discussion > 50.5 VÀ AnnouncementsView > 29.5",
+    "persona": 2,
+    "n": 118,
+    "purity": 0.9576271186440678
+   }
+  ]
+ },
+ "class_pct": [
+  [
+   64.80446927374301,
+   32.402234636871505,
+   2.793296089385475
+  ],
+  [
+   6.358381502890173,
+   54.91329479768786,
+   38.72832369942196
+  ],
+  [
+   0.0,
+   45.3125,
+   54.6875
+  ]
+ ],
+ "class_resid": [
+  [
+   9.97,
+   -2.33,
+   -6.59
+  ],
+  [
+   -5.14,
+   2.17,
+   2.21
+  ],
+  [
+   -5.82,
+   0.23,
+   5.22
+  ]
+ ],
+ "posthoc": [
+  {
+   "variable": "Class",
+   "chi2": 245.562,
+   "dof": 4,
+   "p": 0.0,
+   "cramers_V": 0.5058,
+   "pct_expected_lt5": 0.0
+  },
+  {
+   "variable": "StudentAbsenceDays",
+   "chi2": 118.624,
+   "dof": 2,
+   "p": 0.0,
+   "cramers_V": 0.4971,
+   "pct_expected_lt5": 0.0
+  },
+  {
+   "variable": "gender",
+   "chi2": 17.8126,
+   "dof": 2,
+   "p": 0.0001,
+   "cramers_V": 0.1926,
+   "pct_expected_lt5": 0.0
+  },
+  {
+   "variable": "NationalITy",
+   "chi2": 65.7273,
+   "dof": 8,
+   "p": 0.0,
+   "cramers_V": 0.2617,
+   "pct_expected_lt5": 0.0
+  },
+  {
+   "variable": "StageID",
+   "chi2": 25.1049,
+   "dof": 4,
+   "p": 0.0,
+   "cramers_V": 0.1617,
+   "pct_expected_lt5": 0.0
+  },
+  {
+   "variable": "Semester",
+   "chi2": 20.2858,
+   "dof": 2,
+   "p": 0.0,
+   "cramers_V": 0.2056,
+   "pct_expected_lt5": 0.0
+  },
+  {
+   "variable": "Topic",
+   "chi2": 140.2019,
+   "dof": 22,
+   "p": 0.0,
+   "cramers_V": 0.3822,
+   "pct_expected_lt5": 0.0
+  }
+ ],
+ "gender_pct_male": [
+  75.41899441340783,
+  54.91329479768786,
+  58.59375
+ ],
+ "absence_above7_pct": [
+  70.94972067039106,
+  25.43352601156069,
+  15.625
+ ],
+ "context": {
+  "StageID": {
+   "levels": [
+    "lowerlevel",
+    "MiddleSchool",
+    "HighSchool"
+   ],
+   "n": [
+    199,
+    248,
+    33
+   ],
+   "pct": [
+    [
+     45.7,
+     39.2,
+     15.1
+    ],
+    [
+     30.6,
+     33.9,
+     35.5
+    ],
+    [
+     36.4,
+     33.3,
+     30.3
+    ]
+   ]
+  },
+  "Semester": {
+   "levels": [
+    "F",
+    "S"
+   ],
+   "n": [
+    245,
+    235
+   ],
+   "pct": [
+    [
+     46.1,
+     34.3,
+     19.6
+    ],
+    [
+     28.1,
+     37.9,
+     34.0
+    ]
+   ]
+  },
+  "Topic": {
+   "levels": [
+    "IT",
+    "French",
+    "Arabic",
+    "Science",
+    "English",
+    "Biology",
+    "Spanish",
+    "Chemistry",
+    "Geology",
+    "Quran",
+    "Math",
+    "History"
+   ],
+   "n": [
+    95,
+    65,
+    59,
+    51,
+    45,
+    30,
+    25,
+    24,
+    24,
+    22,
+    21,
+    19
+   ],
+   "pct": [
+    [
+     64.2,
+     26.3,
+     9.5
+    ],
+    [
+     27.7,
+     63.1,
+     9.2
+    ],
+    [
+     42.4,
+     37.3,
+     20.3
+    ],
+    [
+     35.3,
+     11.8,
+     52.9
+    ],
+    [
+     33.3,
+     37.8,
+     28.9
+    ],
+    [
+     13.3,
+     36.7,
+     50.0
+    ],
+    [
+     44.0,
+     40.0,
+     16.0
+    ],
+    [
+     25.0,
+     58.3,
+     16.7
+    ],
+    [
+     0.0,
+     50.0,
+     50.0
+    ],
+    [
+     18.2,
+     50.0,
+     31.8
+    ],
+    [
+     57.1,
+     19.0,
+     23.8
+    ],
+    [
+     26.3,
+     0.0,
+     73.7
+    ]
+   ]
+  }
+ },
+ "kplus": [
+  {
+   "algorithm": "K-Means",
+   "bootstrap_ARI": 0.8854812206464345,
+   "min_jaccard": 0.7708973907308853,
+   "mean_jaccard": 0.886428194083641,
+   "social_cluster_n": 72,
+   "social_disc": 66.13888888888889,
+   "social_res": 29.166666666666668,
+   "social_replication_max": 0.25824175824175827,
+   "social_replication": {
+    "GMM": 0.25824175824175827,
+    "K-Medoids": 0.2538860103626943,
+    "Hierarchical (Ward)": 0.16756756756756758
+   }
+  },
+  {
+   "algorithm": "GMM",
+   "bootstrap_ARI": 0.5906378012994064,
+   "min_jaccard": 0.5611813652030546,
+   "mean_jaccard": 0.6868158874047949,
+   "social_cluster_n": 105,
+   "social_disc": 31.82857142857143,
+   "social_res": 10.047619047619047,
+   "social_replication_max": 0.7172413793103448,
+   "social_replication": {
+    "K-Means": 0.5263157894736842,
+    "K-Medoids": 0.6176470588235294,
+    "Hierarchical (Ward)": 0.7172413793103448
+   }
+  },
+  {
+   "algorithm": "K-Medoids",
+   "bootstrap_ARI": 0.5843912263085147,
+   "min_jaccard": 0.44942461618894414,
+   "mean_jaccard": 0.6213667639005185,
+   "social_cluster_n": 170,
+   "social_disc": 33.88823529411765,
+   "social_res": 15.31764705882353,
+   "social_replication_max": 0.815028901734104,
+   "social_replication": {
+    "K-Means": 0.6779661016949152,
+    "GMM": 0.6176470588235294,
+    "Hierarchical (Ward)": 0.815028901734104
+   }
+  }
+ ],
+ "lofo": [
+  {
+   "dropped": "raisedhands",
+   "silhouette": 0.389,
+   "ARI_vs_main": 0.7366,
+   "agreement": 0.9083,
+   "J_P1": 0.8122,
+   "J_P2": 0.8115,
+   "J_P3": 0.8897,
+   "cramers_V_Class": 0.4698
+  },
+  {
+   "dropped": "VisITedResources",
+   "silhouette": 0.3671,
+   "ARI_vs_main": 0.6362,
+   "agreement": 0.8646,
+   "J_P1": 0.7479,
+   "J_P2": 0.6722,
+   "J_P3": 0.9084,
+   "cramers_V_Class": 0.4268
+  },
+  {
+   "dropped": "AnnouncementsView",
+   "silhouette": 0.4177,
+   "ARI_vs_main": 0.7368,
+   "agreement": 0.9021,
+   "J_P1": 0.8934,
+   "J_P2": 0.7663,
+   "J_P3": 0.7945,
+   "cramers_V_Class": 0.4961
+  },
+  {
+   "dropped": "Discussion",
+   "silhouette": 0.4406,
+   "ARI_vs_main": 0.5917,
+   "agreement": 0.8167,
+   "J_P1": 0.9231,
+   "J_P2": 0.5845,
+   "J_P3": 0.5754,
+   "cramers_V_Class": 0.5103
+  }
+ ],
+ "semester": {
+  "F": {
+   "n": 245,
+   "ARI_within": 0.6839398103139096,
+   "agreement_within": 0.8734693877551021,
+   "mean_raw": [
+    [
+     13.728155339805825,
+     13.679611650485437,
+     10.941747572815533,
+     32.41747572815534
+    ],
+    [
+     52.1958762886598,
+     71.12371134020619,
+     32.18556701030928,
+     41.7319587628866
+    ],
+    [
+     81.4888888888889,
+     83.2,
+     71.33333333333333,
+     68.68888888888888
+    ]
+   ],
+   "sizes": [
+    103,
+    97,
+    45
+   ],
+   "ARI_cross_from_S": 0.7657546608074304,
+   "agreement_cross_from_S": 0.9020408163265307
+  },
+  "S": {
+   "n": 235,
+   "ARI_within": 0.7358304894109244,
+   "agreement_within": 0.9063829787234042,
+   "mean_raw": [
+    [
+     20.463768115942027,
+     21.71014492753623,
+     26.347826086956523,
+     30.52173913043478
+    ],
+    [
+     56.3768115942029,
+     73.98550724637681,
+     32.31884057971015,
+     26.202898550724637
+    ],
+    [
+     72.22680412371135,
+     78.84536082474227,
+     69.01030927835052,
+     65.81443298969072
+    ]
+   ],
+   "sizes": [
+    69,
+    69,
+    97
+   ],
+   "ARI_cross_from_F": 0.605191278348987,
+   "agreement_cross_from_F": 0.8553191489361702
+  }
+ }
+}

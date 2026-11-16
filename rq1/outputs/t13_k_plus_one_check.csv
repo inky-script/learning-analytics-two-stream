@@ -1,0 +1,4 @@
+algorithm,bootstrap_ARI,min_jaccard,mean_jaccard,social_cluster_n,social_disc,social_res,social_replication_max
+K-Means,0.885,0.771,0.886,72,66.139,29.167,0.258
+GMM,0.591,0.561,0.687,105,31.829,10.048,0.717
+K-Medoids,0.584,0.449,0.621,170,33.888,15.318,0.815

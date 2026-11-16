@@ -1,0 +1,89 @@
+Quan the: 24815 luot dang ky (22277 SV, 19 lop hoc phan); loai GGG 2534, loai rut truoc ngay 35: 5244
+Hanh vi (tho):
+                    count   mean    std  min    25%    50%    75%     max
+content          24815.0  132.5  156.8  0.0   30.0   81.0  181.0  4189.0
+forum            24815.0  108.0  192.1  0.0    9.0   49.0  132.0  4027.0
+quiz             24815.0   55.9  104.2  0.0    0.0    5.0   86.0  2149.0
+homepage         24815.0   67.2   84.3  0.0   22.0   46.0   86.0  4180.0
+active_days      24815.0   14.3    9.0  0.0    7.0   13.0   21.0    36.0
+prestart_clicks  24815.0   79.9  141.4  0.0    4.0   31.0   95.0  3731.0
+total_clicks     24815.0  363.5  411.2  0.0  105.0  242.0  482.0  7221.0
+Rui ro (tho):
+                      count   mean    std  min    25%    50%    75%     max
+imd                24815.0   4.32   2.76  0.0   2.00   4.00   7.00    9.00
+education          24815.0   1.80   0.76  0.0   1.00   2.00   2.00    4.00
+prev_attempts      24815.0   0.17   0.47  0.0   0.00   0.00   0.00    3.00
+credits_log        24815.0   4.30   0.41  3.4   4.09   4.09   4.79    6.45
+reg_lead_days      24815.0  67.69  46.49  0.0  29.00  54.00  98.00  200.00
+early_score        24815.0  65.58  30.02  0.0  56.00  75.00  86.00  100.00
+early_submit_rate  24815.0   0.88   0.30  0.0   1.00   1.00   1.00    1.00
+rq1 {'k': 2, 'inertia': 85194.475, 'silhouette': 0.357, 'calinski_harabasz': 18310.931, 'davies_bouldin': 1.062, 'stab_ARI': 0.978, 'min_jaccard': 0.985, 'gmm_BIC': np.float64(71167.65), 'min_cluster_pct': 37.143}
+rq1 {'k': 3, 'inertia': 64853.508, 'silhouette': 0.28, 'calinski_harabasz': 15917.666, 'davies_bouldin': 1.16, 'stab_ARI': 0.968, 'min_jaccard': 0.964, 'gmm_BIC': np.float64(69621.298), 'min_cluster_pct': 14.173}
+rq1 {'k': 4, 'inertia': 56040.117, 'silhouette': 0.223, 'calinski_harabasz': 13580.796, 'davies_bouldin': 1.33, 'stab_ARI': 0.963, 'min_jaccard': 0.969, 'gmm_BIC': np.float64(69208.731), 'min_cluster_pct': 8.217}
+rq1 {'k': 5, 'inertia': 50200.782, 'silhouette': 0.223, 'calinski_harabasz': 12091.488, 'davies_bouldin': 1.324, 'stab_ARI': 0.96, 'min_jaccard': 0.965, 'gmm_BIC': np.float64(68792.55), 'min_cluster_pct': 6.42}
+rq1 {'k': 6, 'inertia': 45902.089, 'silhouette': 0.202, 'calinski_harabasz': 11043.3, 'davies_bouldin': 1.36, 'stab_ARI': 0.957, 'min_jaccard': 0.954, 'gmm_BIC': np.float64(68294.073), 'min_cluster_pct': 5.561}
+rq1 {'k': 7, 'inertia': 43078.647, 'silhouette': 0.199, 'calinski_harabasz': 10076.583, 'davies_bouldin': 1.378, 'stab_ARI': 0.875, 'min_jaccard': 0.784, 'gmm_BIC': np.float64(68281.984), 'min_cluster_pct': 5.428}
+rq1 {'k': 8, 'inertia': 40629.232, 'silhouette': 0.198, 'calinski_harabasz': 9370.985, 'davies_bouldin': 1.401, 'stab_ARI': 0.796, 'min_jaccard': 0.685, 'gmm_BIC': np.float64(67990.03), 'min_cluster_pct': 3.828}
+
+RQ1 K = 3 stab 0.986 [0.98 0.99 0.99] null {'real': 0.28286966183535295, 'null_mean': 0.2518954518380307, 'null_max': 0.26028096466484807} HDBSCAN {'n_clusters': 0, 'noise_pct': 100.0, 'ARI_vs_kmeans_nonnoise': None}
+z:
+    content  forum  quiz  homepage  active_days  prestart_clicks
+0    -1.75  -1.54 -1.22     -1.79        -1.32            -1.02
+1    -0.03  -0.20 -0.16     -0.14        -0.41            -0.29
+2     0.65   0.79  0.62      0.80         0.95             0.71
+median:
+    content  forum  quiz  homepage  active_days  prestart_clicks  total_clicks
+0      6.0    0.0   0.0       5.0          2.0              0.0          19.0
+1     67.0   29.0   3.0      35.0         10.0             16.0         179.0
+2    169.0  149.0  34.0      96.0         22.0             95.0         525.0
+outcome %:
+ final_result  Distinction  Pass  Fail  Withdrawn
+row_0                                           
+0                     1.3  19.6  51.4       27.7
+1                     6.3  44.8  28.1       20.7
+2                    18.9  55.0  13.2       13.0
+chi2 {'chi2': 3712.653079711226, 'p': 0.0, 'dof': 6, 'V': 0.2735080084039895, 'min_expected': 369.92157968970383}
+rq2 {'k': 2, 'inertia': 136966.248, 'silhouette': 0.331, 'calinski_harabasz': 6655.645, 'davies_bouldin': 1.467, 'stab_ARI': 0.941, 'min_jaccard': 0.931, 'gmm_BIC': np.float64(41248.801), 'min_cluster_pct': 17.296}
+rq2 {'k': 3, 'inertia': 118595.037, 'silhouette': 0.295, 'calinski_harabasz': 5764.949, 'davies_bouldin': 1.486, 'stab_ARI': 0.477, 'min_jaccard': 0.428, 'gmm_BIC': np.float64(-19453.346), 'min_cluster_pct': 11.844}
+rq2 {'k': 4, 'inertia': 103954.841, 'silhouette': 0.181, 'calinski_harabasz': 5549.129, 'davies_bouldin': 1.657, 'stab_ARI': 0.968, 'min_jaccard': 0.976, 'gmm_BIC': np.float64(-38297.585), 'min_cluster_pct': 11.497}
+rq2 {'k': 5, 'inertia': 93746.386, 'silhouette': 0.184, 'calinski_harabasz': 5290.295, 'davies_bouldin': 1.52, 'stab_ARI': 0.769, 'min_jaccard': 0.791, 'gmm_BIC': np.float64(-39396.647), 'min_cluster_pct': 10.889}
+rq2 {'k': 6, 'inertia': 87132.585, 'silhouette': 0.179, 'calinski_harabasz': 4929.913, 'davies_bouldin': 1.443, 'stab_ARI': 0.547, 'min_jaccard': 0.367, 'gmm_BIC': np.float64(-62408.912), 'min_cluster_pct': 10.574}
+rq2 {'k': 7, 'inertia': 80604.477, 'silhouette': 0.188, 'calinski_harabasz': 4775.669, 'davies_bouldin': 1.354, 'stab_ARI': 0.772, 'min_jaccard': 0.643, 'gmm_BIC': np.float64(-80414.555), 'min_cluster_pct': 10.119}
+rq2 {'k': 8, 'inertia': 76784.646, 'silhouette': 0.179, 'calinski_harabasz': 4473.208, 'davies_bouldin': 1.438, 'stab_ARI': 0.867, 'min_jaccard': 0.712, 'gmm_BIC': np.float64(-76240.095), 'min_cluster_pct': 6.98}
+
+RQ2 K = 5 stab 0.825 [0.98 0.98 0.89 0.83 0.84] null {'real': 0.18069332684721787, 'null_mean': 0.10953881558883509, 'null_max': 0.11108573125621446}
+mean:
+     imd  education  prev_attempts  credits_log  reg_lead_days  early_score  early_submit_rate
+0  3.79       1.65           0.17         4.26          66.65         5.28               0.11
+1  3.92       1.67           1.29         4.53          66.69        70.32               0.98
+2  4.49       1.69           0.03         4.31         136.09        72.36               0.98
+3  2.36       1.50           0.00         4.32          46.66        72.10               0.99
+4  6.51       2.27           0.01         4.20          45.68        77.47               0.98
+outcome %:
+ final_result  Distinction  Pass  Fail  Withdrawn
+row_0                                           
+0                     1.2  10.5  50.6       37.7
+1                     5.3  38.9  35.5       20.4
+2                    11.5  52.1  18.8       17.6
+3                     8.9  48.3  25.2       17.6
+4                    17.5  54.5  16.1       12.0
+chi2 {'chi2': 3618.3895242847443, 'p': 0.0, 'dof': 12, 'V': 0.2204651212615208, 'min_expected': 286.8930888575458} binary {'chi2': 3375.049900246929, 'p': 0.0, 'dof': 4, 'V': 0.3687932464180213, 'min_expected': 1194.7328631875882}
+AUC cluster 0.6813042172001749 features 0.748205501185527
+
+RQ3 n:
+ col_0     0     1     2     3     4
+row_0                              
+0      1641   603   287   533   429
+1      1102  1299  2024  3592  3468
+2       214   807  2336  3056  3424
+at-risk %:
+ col_0     0     1     2     3     4
+row_0                              
+0      95.7  74.5  62.4  64.0  52.2
+1      82.8  57.0  45.8  50.6  34.9
+2      60.3  40.1  25.0  30.0  18.1
+{'crosstab_V': {'chi2': 5691.580948783461, 'p': 0.0, 'dof': 8, 'V': 0.33864472954223734, 'min_expected': 381.32327221438646}, 'LR_persona_added_to_risk': {'G': 1423.8333227696457, 'df': 2, 'p': 6.58449368654175e-310}, 'LR_risk_added_to_persona': {'G': 1788.831483799604, 'df': 4, 'p': 0.0}, 'LR_interaction': {'G': 53.44014823428006, 'df': 8, 'p': 8.863067498208257e-09}, 'auc_persona_only': 0.6808003511153945, 'auc_risk_only': 0.6813042172001749, 'auc_persona_plus_risk': 0.7351915253688857, 'auc_cells': 0.7345364052583938, 'auc_all_raw_features': 0.7765254871959294}
+Tree RQ1 acc 0.861 RQ2 acc 0.762
+Fairness V: {'persona': {'gender': 0.03228473834375348, 'age_band': 0.09681104102938522, 'disability': 0.02491240879260324, 'region': 0.04570108816502288}, 'risk': {'gender': 0.10044866417449151, 'age_band': 0.06573514792610169, 'disability': 0.09163977529323881, 'region': 0.11788726396407867}}
+
+Da luu: F:\image_restoration-main\learning_analytics\oulad\outputs

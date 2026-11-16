@@ -1,0 +1,481 @@
+﻿persona_id,persona,sub_doipho,row_id,margin,persona_kmeans,persona_gmm,persona_ward,persona_tree
+0,Trầm mặc / Thụ động,False,0,0.743,0,0,0,0
+0,Trầm mặc / Thụ động,False,1,0.726,0,0,0,0
+0,Trầm mặc / Thụ động,False,2,0.782,0,0,0,0
+0,Trầm mặc / Thụ động,False,3,0.587,0,0,1,0
+1,Tự học thầm lặng,False,4,0.05,0,1,1,1
+0,Trầm mặc / Thụ động,True,5,0.164,0,0,2,1
+0,Trầm mặc / Thụ động,False,6,0.545,0,0,1,0
+0,Trầm mặc / Thụ động,False,7,0.353,0,0,1,1
+0,Trầm mặc / Thụ động,False,8,0.7,0,0,0,0
+1,Tự học thầm lặng,False,9,0.187,2,2,2,1
+2,Chủ động toàn diện,False,10,0.067,2,2,2,2
+0,Trầm mặc / Thụ động,False,11,0.723,0,0,0,0
+0,Trầm mặc / Thụ động,False,12,0.694,0,0,0,0
+0,Trầm mặc / Thụ động,False,13,0.781,0,0,0,0
+1,Tự học thầm lặng,False,14,0.197,2,2,2,2
+0,Trầm mặc / Thụ động,False,15,0.192,0,0,2,1
+0,Trầm mặc / Thụ động,True,16,0.168,0,0,2,0
+2,Chủ động toàn diện,True,17,0.01,2,0,2,1
+2,Chủ động toàn diện,True,18,0.113,2,0,2,1
+2,Chủ động toàn diện,False,19,0.31,2,2,2,2
+2,Chủ động toàn diện,False,20,0.182,2,2,2,2
+0,Trầm mặc / Thụ động,True,21,0.445,0,0,0,0
+0,Trầm mặc / Thụ động,True,22,0.333,0,0,0,0
+0,Trầm mặc / Thụ động,False,23,0.696,0,0,0,0
+0,Trầm mặc / Thụ động,True,24,0.552,0,0,0,0
+0,Trầm mặc / Thụ động,False,25,0.774,0,0,0,0
+0,Trầm mặc / Thụ động,False,26,0.743,0,0,0,0
+0,Trầm mặc / Thụ động,False,27,0.771,0,0,0,0
+1,Tự học thầm lặng,False,28,0.39,1,1,1,1
+1,Tự học thầm lặng,False,29,0.422,1,1,1,1
+2,Chủ động toàn diện,False,30,0.146,2,2,2,2
+0,Trầm mặc / Thụ động,False,31,0.645,0,0,0,0
+0,Trầm mặc / Thụ động,False,32,0.713,0,0,0,0
+0,Trầm mặc / Thụ động,False,33,0.79,0,0,0,0
+0,Trầm mặc / Thụ động,False,34,0.821,0,0,0,0
+0,Trầm mặc / Thụ động,False,35,1.0,0,0,0,0
+0,Trầm mặc / Thụ động,False,36,0.802,0,0,0,0
+2,Chủ động toàn diện,False,37,0.043,2,2,2,1
+0,Trầm mặc / Thụ động,False,38,0.645,0,0,0,0
+2,Chủ động toàn diện,False,39,0.01,2,2,2,2
+0,Trầm mặc / Thụ động,True,40,0.504,0,0,0,0
+0,Trầm mặc / Thụ động,False,41,0.665,0,0,0,0
+0,Trầm mặc / Thụ động,False,42,0.861,0,0,0,0
+0,Trầm mặc / Thụ động,True,43,0.121,0,0,2,0
+0,Trầm mặc / Thụ động,True,44,0.089,0,0,2,0
+0,Trầm mặc / Thụ động,True,45,0.483,0,0,0,0
+0,Trầm mặc / Thụ động,False,46,0.796,0,0,0,0
+2,Chủ động toàn diện,True,47,0.066,2,0,2,1
+2,Chủ động toàn diện,False,48,0.128,2,2,2,2
+2,Chủ động toàn diện,False,49,0.05,2,0,2,2
+0,Trầm mặc / Thụ động,True,50,0.479,0,0,0,0
+0,Trầm mặc / Thụ động,False,51,0.451,0,0,1,0
+1,Tự học thầm lặng,False,52,0.581,1,1,1,1
+1,Tự học thầm lặng,False,53,0.186,2,2,2,1
+0,Trầm mặc / Thụ động,False,54,0.459,0,1,0,1
+0,Trầm mặc / Thụ động,False,55,0.781,0,0,0,0
+0,Trầm mặc / Thụ động,False,56,0.595,0,0,0,0
+0,Trầm mặc / Thụ động,False,57,0.676,0,0,0,0
+1,Tự học thầm lặng,False,58,0.026,0,1,1,1
+0,Trầm mặc / Thụ động,False,59,0.64,0,0,0,0
+0,Trầm mặc / Thụ động,False,60,0.729,0,0,0,0
+1,Tự học thầm lặng,False,61,0.67,1,1,1,1
+2,Chủ động toàn diện,False,62,0.871,2,2,2,2
+0,Trầm mặc / Thụ động,False,63,0.734,0,0,0,0
+0,Trầm mặc / Thụ động,False,64,0.655,0,0,0,0
+0,Trầm mặc / Thụ động,False,65,0.834,0,0,0,0
+0,Trầm mặc / Thụ động,False,66,0.792,0,0,0,0
+1,Tự học thầm lặng,False,67,0.044,2,2,2,1
+1,Tự học thầm lặng,False,68,1.0,1,1,1,1
+0,Trầm mặc / Thụ động,False,69,0.201,0,1,1,1
+0,Trầm mặc / Thụ động,False,70,0.572,0,0,0,0
+0,Trầm mặc / Thụ động,False,71,0.623,0,0,0,0
+0,Trầm mặc / Thụ động,False,72,0.676,0,0,0,0
+0,Trầm mặc / Thụ động,False,73,0.615,0,0,0,0
+0,Trầm mặc / Thụ động,False,74,0.731,0,0,0,0
+1,Tự học thầm lặng,False,75,0.297,1,2,2,1
+1,Tự học thầm lặng,False,76,0.061,1,1,1,1
+1,Tự học thầm lặng,False,77,0.233,1,1,1,1
+0,Trầm mặc / Thụ động,False,78,0.716,0,0,0,0
+1,Tự học thầm lặng,False,79,0.03,2,2,2,2
+0,Trầm mặc / Thụ động,False,80,0.834,0,0,0,0
+0,Trầm mặc / Thụ động,True,81,0.477,0,0,0,0
+0,Trầm mặc / Thụ động,True,82,0.465,0,0,0,0
+0,Trầm mặc / Thụ động,False,83,0.736,0,0,0,0
+1,Tự học thầm lặng,False,84,0.57,1,1,1,1
+0,Trầm mặc / Thụ động,False,85,0.704,0,0,0,0
+1,Tự học thầm lặng,False,86,0.166,0,1,1,1
+0,Trầm mặc / Thụ động,False,87,0.084,0,1,1,1
+0,Trầm mặc / Thụ động,False,88,0.818,0,0,0,0
+0,Trầm mặc / Thụ động,False,89,0.668,0,0,0,0
+0,Trầm mặc / Thụ động,True,90,0.64,0,0,0,0
+1,Tự học thầm lặng,False,91,0.517,1,1,1,1
+1,Tự học thầm lặng,False,92,0.538,1,1,1,1
+1,Tự học thầm lặng,False,93,0.571,1,1,1,1
+1,Tự học thầm lặng,False,94,0.589,1,1,1,1
+1,Tự học thầm lặng,False,95,0.234,1,2,2,1
+0,Trầm mặc / Thụ động,False,96,0.161,0,2,1,1
+0,Trầm mặc / Thụ động,False,97,0.639,0,0,0,0
+0,Trầm mặc / Thụ động,False,98,0.775,0,0,0,0
+0,Trầm mặc / Thụ động,False,99,0.345,0,0,1,1
+2,Chủ động toàn diện,False,100,0.315,2,2,2,2
+1,Tự học thầm lặng,False,101,0.561,1,1,1,1
+0,Trầm mặc / Thụ động,False,102,0.686,0,0,0,0
+0,Trầm mặc / Thụ động,False,103,0.72,0,0,0,0
+0,Trầm mặc / Thụ động,False,104,0.644,0,0,0,0
+0,Trầm mặc / Thụ động,True,105,0.486,0,0,0,0
+0,Trầm mặc / Thụ động,False,106,0.735,0,0,0,0
+1,Tự học thầm lặng,False,107,0.675,1,1,1,1
+0,Trầm mặc / Thụ động,False,108,0.647,0,0,0,0
+1,Tự học thầm lặng,False,109,0.696,1,1,1,1
+1,Tự học thầm lặng,False,110,0.37,1,1,1,1
+2,Chủ động toàn diện,False,111,0.555,2,2,2,2
+0,Trầm mặc / Thụ động,False,112,0.706,0,0,0,0
+0,Trầm mặc / Thụ động,True,113,0.383,0,0,0,0
+0,Trầm mặc / Thụ động,False,114,0.68,0,0,0,0
+0,Trầm mặc / Thụ động,True,115,0.556,0,0,0,0
+1,Tự học thầm lặng,False,116,0.659,1,1,1,1
+0,Trầm mặc / Thụ động,False,117,0.383,0,0,0,0
+0,Trầm mặc / Thụ động,False,118,0.52,0,0,0,0
+1,Tự học thầm lặng,False,119,0.327,1,2,2,1
+0,Trầm mặc / Thụ động,False,120,0.63,0,0,0,0
+0,Trầm mặc / Thụ động,False,121,0.834,0,0,0,0
+1,Tự học thầm lặng,False,122,0.537,1,1,1,1
+1,Tự học thầm lặng,False,123,0.516,1,1,1,1
+0,Trầm mặc / Thụ động,False,124,0.746,0,0,0,0
+0,Trầm mặc / Thụ động,False,125,0.633,0,0,0,0
+0,Trầm mặc / Thụ động,False,126,0.68,0,0,0,0
+1,Tự học thầm lặng,False,127,0.016,0,1,1,1
+0,Trầm mặc / Thụ động,False,128,0.805,0,0,0,0
+1,Tự học thầm lặng,False,129,0.473,1,1,1,1
+0,Trầm mặc / Thụ động,False,130,0.841,0,0,0,0
+1,Tự học thầm lặng,False,131,0.503,1,1,1,1
+0,Trầm mặc / Thụ động,False,132,0.669,0,0,0,0
+0,Trầm mặc / Thụ động,False,133,0.213,0,2,1,1
+1,Tự học thầm lặng,False,134,0.244,2,2,2,1
+2,Chủ động toàn diện,False,135,0.672,2,2,2,2
+2,Chủ động toàn diện,False,136,0.672,2,2,2,2
+1,Tự học thầm lặng,False,137,0.538,1,1,1,1
+2,Chủ động toàn diện,False,138,0.648,2,2,2,2
+2,Chủ động toàn diện,False,139,0.648,2,2,2,2
+0,Trầm mặc / Thụ động,False,140,0.32,0,1,0,1
+1,Tự học thầm lặng,False,141,0.126,1,1,1,1
+1,Tự học thầm lặng,False,142,0.109,1,1,1,1
+1,Tự học thầm lặng,False,143,0.517,1,1,1,1
+0,Trầm mặc / Thụ động,False,144,0.852,0,0,0,0
+1,Tự học thầm lặng,False,145,0.599,1,1,1,1
+2,Chủ động toàn diện,False,146,0.33,2,2,2,2
+1,Tự học thầm lặng,False,147,0.049,1,1,1,1
+1,Tự học thầm lặng,False,148,0.69,1,1,1,1
+2,Chủ động toàn diện,False,149,0.33,2,2,2,2
+2,Chủ động toàn diện,False,150,0.125,2,2,2,2
+2,Chủ động toàn diện,False,151,0.363,2,2,2,2
+2,Chủ động toàn diện,False,152,0.306,2,1,1,1
+0,Trầm mặc / Thụ động,False,153,0.271,0,1,1,1
+1,Tự học thầm lặng,False,154,0.693,1,1,1,1
+2,Chủ động toàn diện,False,155,0.669,2,2,2,2
+1,Tự học thầm lặng,False,156,0.586,1,1,1,1
+1,Tự học thầm lặng,False,157,0.705,1,1,1,1
+0,Trầm mặc / Thụ động,False,158,0.01,1,1,1,1
+2,Chủ động toàn diện,False,159,0.381,2,2,2,2
+2,Chủ động toàn diện,False,160,0.074,2,2,2,1
+2,Chủ động toàn diện,False,161,0.511,2,2,2,2
+1,Tự học thầm lặng,False,162,0.254,1,2,2,1
+2,Chủ động toàn diện,False,163,0.307,2,1,1,1
+1,Tự học thầm lặng,False,164,0.217,1,1,1,1
+2,Chủ động toàn diện,False,165,0.63,2,2,2,2
+1,Tự học thầm lặng,False,166,0.367,1,1,1,1
+2,Chủ động toàn diện,False,167,0.314,2,1,1,1
+1,Tự học thầm lặng,False,168,0.625,1,1,1,1
+0,Trầm mặc / Thụ động,False,169,0.62,0,0,0,0
+1,Tự học thầm lặng,False,170,0.047,1,1,1,1
+1,Tự học thầm lặng,False,171,0.625,1,1,1,1
+0,Trầm mặc / Thụ động,False,172,0.338,0,0,0,0
+0,Trầm mặc / Thụ động,False,173,0.277,0,1,1,1
+1,Tự học thầm lặng,False,174,0.019,2,1,1,1
+0,Trầm mặc / Thụ động,False,175,0.705,0,0,0,0
+1,Tự học thầm lặng,False,176,0.625,1,1,1,1
+1,Tự học thầm lặng,False,177,0.059,1,1,1,1
+1,Tự học thầm lặng,False,178,0.586,1,1,1,1
+1,Tự học thầm lặng,False,179,0.184,0,1,1,1
+2,Chủ động toàn diện,False,180,0.633,2,2,2,2
+1,Tự học thầm lặng,False,181,0.461,1,1,1,1
+2,Chủ động toàn diện,False,182,0.224,2,2,2,2
+0,Trầm mặc / Thụ động,False,183,0.522,0,0,0,0
+0,Trầm mặc / Thụ động,False,184,0.543,0,0,0,0
+2,Chủ động toàn diện,False,185,0.032,2,1,1,1
+1,Tự học thầm lặng,False,186,0.242,0,1,1,1
+1,Tự học thầm lặng,False,187,0.227,2,1,2,2
+2,Chủ động toàn diện,False,188,0.385,2,2,2,2
+1,Tự học thầm lặng,False,189,0.651,1,1,1,1
+0,Trầm mặc / Thụ động,False,190,0.471,0,0,0,0
+0,Trầm mặc / Thụ động,False,191,0.541,0,0,0,0
+2,Chủ động toàn diện,False,192,0.27,2,2,2,2
+2,Chủ động toàn diện,False,193,0.218,2,2,2,2
+1,Tự học thầm lặng,False,194,0.3,1,1,1,1
+0,Trầm mặc / Thụ động,False,195,0.32,0,1,1,1
+2,Chủ động toàn diện,False,196,0.159,2,1,2,2
+2,Chủ động toàn diện,False,197,0.222,2,2,2,2
+0,Trầm mặc / Thụ động,False,198,0.407,0,0,0,0
+1,Tự học thầm lặng,False,199,0.452,1,1,1,1
+2,Chủ động toàn diện,False,200,0.208,2,2,2,2
+1,Tự học thầm lặng,False,201,0.408,1,1,1,1
+0,Trầm mặc / Thụ động,False,202,0.777,0,0,0,0
+0,Trầm mặc / Thụ động,False,203,0.066,0,1,1,1
+0,Trầm mặc / Thụ động,False,204,0.715,0,0,0,0
+1,Tự học thầm lặng,False,205,0.743,1,1,1,1
+1,Tự học thầm lặng,False,206,0.41,1,1,1,1
+0,Trầm mặc / Thụ động,False,207,0.505,0,0,0,0
+0,Trầm mặc / Thụ động,False,208,0.067,0,1,1,1
+2,Chủ động toàn diện,False,209,0.324,2,2,2,2
+1,Tự học thầm lặng,False,210,0.164,1,1,1,1
+1,Tự học thầm lặng,False,211,0.005,1,1,1,1
+1,Tự học thầm lặng,False,212,0.674,1,1,1,1
+0,Trầm mặc / Thụ động,False,213,0.269,0,1,0,1
+0,Trầm mặc / Thụ động,False,214,0.329,0,1,0,1
+0,Trầm mặc / Thụ động,False,215,0.565,0,0,0,0
+0,Trầm mặc / Thụ động,False,216,0.18,0,0,2,2
+1,Tự học thầm lặng,False,217,0.614,1,1,1,1
+2,Chủ động toàn diện,False,218,0.362,2,2,2,2
+1,Tự học thầm lặng,False,219,0.632,1,1,1,1
+1,Tự học thầm lặng,False,220,0.745,1,1,1,1
+1,Tự học thầm lặng,False,221,0.727,1,1,1,1
+2,Chủ động toàn diện,False,222,0.102,2,1,1,1
+2,Chủ động toàn diện,False,223,0.003,2,2,2,1
+1,Tự học thầm lặng,False,224,0.171,2,2,2,1
+1,Tự học thầm lặng,False,225,0.635,1,1,1,1
+0,Trầm mặc / Thụ động,False,226,0.429,0,0,0,0
+0,Trầm mặc / Thụ động,False,227,0.701,0,0,0,0
+2,Chủ động toàn diện,False,228,0.921,2,2,2,2
+0,Trầm mặc / Thụ động,False,229,0.722,0,0,0,0
+1,Tự học thầm lặng,False,230,0.174,0,1,1,1
+0,Trầm mặc / Thụ động,False,231,0.85,0,0,0,0
+1,Tự học thầm lặng,False,232,0.008,0,1,1,1
+1,Tự học thầm lặng,False,233,0.168,1,1,1,1
+2,Chủ động toàn diện,False,234,0.115,2,2,2,2
+0,Trầm mặc / Thụ động,False,235,0.925,0,0,0,0
+0,Trầm mặc / Thụ động,False,236,0.27,0,0,1,1
+2,Chủ động toàn diện,False,237,0.511,2,2,2,2
+2,Chủ động toàn diện,False,238,0.511,2,2,2,2
+2,Chủ động toàn diện,False,239,0.732,2,2,2,2
+2,Chủ động toàn diện,False,240,0.673,2,2,2,2
+2,Chủ động toàn diện,False,241,0.697,2,2,2,2
+0,Trầm mặc / Thụ động,False,242,0.591,0,0,0,0
+0,Trầm mặc / Thụ động,False,243,0.591,0,0,0,0
+2,Chủ động toàn diện,False,244,0.801,2,2,2,2
+2,Chủ động toàn diện,False,245,0.001,2,0,2,2
+2,Chủ động toàn diện,False,246,0.724,2,2,2,2
+2,Chủ động toàn diện,False,247,0.586,2,2,2,2
+1,Tự học thầm lặng,False,248,0.29,1,1,1,1
+1,Tự học thầm lặng,False,249,0.216,1,1,2,1
+0,Trầm mặc / Thụ động,False,250,0.73,0,0,0,0
+1,Tự học thầm lặng,False,251,0.148,1,1,1,1
+2,Chủ động toàn diện,False,252,0.761,2,2,2,2
+0,Trầm mặc / Thụ động,False,253,0.395,0,0,1,0
+2,Chủ động toàn diện,False,254,0.165,2,2,2,2
+0,Trầm mặc / Thụ động,False,255,0.837,0,0,0,0
+2,Chủ động toàn diện,False,256,0.619,2,2,2,2
+2,Chủ động toàn diện,False,257,0.581,2,2,2,2
+2,Chủ động toàn diện,False,258,0.726,2,2,2,2
+1,Tự học thầm lặng,False,259,0.309,1,1,1,1
+0,Trầm mặc / Thụ động,False,260,0.769,0,0,0,0
+2,Chủ động toàn diện,False,261,0.602,2,2,2,2
+0,Trầm mặc / Thụ động,False,262,0.325,0,0,0,0
+1,Tự học thầm lặng,False,263,0.558,1,1,1,1
+1,Tự học thầm lặng,False,264,0.856,1,1,1,1
+2,Chủ động toàn diện,False,265,0.168,2,1,1,1
+1,Tự học thầm lặng,False,266,0.085,1,1,1,1
+0,Trầm mặc / Thụ động,False,267,0.041,1,1,1,1
+0,Trầm mặc / Thụ động,False,268,0.734,0,0,0,0
+0,Trầm mặc / Thụ động,False,269,0.491,0,0,0,0
+1,Tự học thầm lặng,False,270,0.492,1,1,1,1
+1,Tự học thầm lặng,False,271,0.631,1,1,1,1
+0,Trầm mặc / Thụ động,False,272,0.395,0,0,1,1
+0,Trầm mặc / Thụ động,False,273,0.737,0,0,0,0
+2,Chủ động toàn diện,False,274,0.701,2,2,2,2
+2,Chủ động toàn diện,False,275,0.513,2,2,2,2
+1,Tự học thầm lặng,False,276,0.248,0,1,1,1
+1,Tự học thầm lặng,False,277,0.499,1,1,1,1
+1,Tự học thầm lặng,False,278,0.474,1,1,1,1
+1,Tự học thầm lặng,False,279,0.613,1,1,1,1
+1,Tự học thầm lặng,False,280,0.505,1,1,2,1
+1,Tự học thầm lặng,False,281,0.508,1,1,2,1
+2,Chủ động toàn diện,False,282,0.727,2,2,2,2
+2,Chủ động toàn diện,False,283,0.731,2,2,2,2
+1,Tự học thầm lặng,False,284,0.012,0,1,1,1
+1,Tự học thầm lặng,False,285,0.1,0,1,1,1
+2,Chủ động toàn diện,False,286,0.654,2,2,2,2
+2,Chủ động toàn diện,False,287,0.764,2,2,2,2
+2,Chủ động toàn diện,False,288,0.643,2,2,2,2
+2,Chủ động toàn diện,False,289,0.854,2,2,2,2
+1,Tự học thầm lặng,False,290,0.2,0,1,1,1
+0,Trầm mặc / Thụ động,False,291,0.389,0,0,1,1
+2,Chủ động toàn diện,False,292,0.777,2,2,2,2
+2,Chủ động toàn diện,False,293,0.687,2,2,2,2
+2,Chủ động toàn diện,False,294,0.777,2,2,2,2
+2,Chủ động toàn diện,False,295,0.687,2,2,2,2
+2,Chủ động toàn diện,False,296,0.71,2,2,2,2
+2,Chủ động toàn diện,False,297,0.801,2,2,2,2
+0,Trầm mặc / Thụ động,False,298,0.797,0,0,0,0
+0,Trầm mặc / Thụ động,False,299,0.56,0,0,0,0
+0,Trầm mặc / Thụ động,False,300,0.771,0,0,0,0
+0,Trầm mặc / Thụ động,False,301,0.499,0,0,0,0
+0,Trầm mặc / Thụ động,False,302,0.847,0,0,0,0
+0,Trầm mặc / Thụ động,False,303,0.49,0,1,1,1
+0,Trầm mặc / Thụ động,False,304,0.353,0,1,1,1
+0,Trầm mặc / Thụ động,False,305,0.019,0,0,2,1
+2,Chủ động toàn diện,False,306,0.668,2,2,2,2
+2,Chủ động toàn diện,False,307,0.622,2,2,2,2
+2,Chủ động toàn diện,False,308,0.627,2,2,2,2
+2,Chủ động toàn diện,False,309,0.898,2,2,2,2
+0,Trầm mặc / Thụ động,False,310,0.495,0,0,0,0
+0,Trầm mặc / Thụ động,False,311,0.067,0,0,1,1
+1,Tự học thầm lặng,False,312,0.563,1,1,1,1
+2,Chủ động toàn diện,False,313,0.108,2,1,1,1
+2,Chủ động toàn diện,False,314,0.906,2,2,2,2
+2,Chủ động toàn diện,False,315,0.768,2,2,2,2
+1,Tự học thầm lặng,False,316,0.08,1,1,1,1
+1,Tự học thầm lặng,False,317,0.181,1,1,1,1
+1,Tự học thầm lặng,False,318,0.509,1,1,1,1
+1,Tự học thầm lặng,False,319,0.546,1,1,1,1
+1,Tự học thầm lặng,False,320,0.64,1,1,1,1
+1,Tự học thầm lặng,False,321,0.571,1,1,1,1
+0,Trầm mặc / Thụ động,False,322,0.843,0,0,0,0
+0,Trầm mặc / Thụ động,False,323,0.543,0,0,0,0
+0,Trầm mặc / Thụ động,False,324,0.567,0,0,0,0
+0,Trầm mặc / Thụ động,False,325,0.574,0,0,0,0
+0,Trầm mặc / Thụ động,False,326,0.843,0,0,0,0
+0,Trầm mặc / Thụ động,False,327,0.543,0,0,0,0
+2,Chủ động toàn diện,False,328,0.787,2,2,2,2
+2,Chủ động toàn diện,False,329,0.948,2,2,2,2
+0,Trầm mặc / Thụ động,False,330,0.265,0,0,0,0
+0,Trầm mặc / Thụ động,False,331,0.579,0,0,0,0
+1,Tự học thầm lặng,False,332,0.142,1,1,1,1
+1,Tự học thầm lặng,False,333,0.293,1,1,1,1
+0,Trầm mặc / Thụ động,False,334,0.659,0,0,0,0
+0,Trầm mặc / Thụ động,False,335,0.691,0,0,0,0
+1,Tự học thầm lặng,False,336,0.691,1,1,1,1
+1,Tự học thầm lặng,False,337,0.693,1,1,1,1
+1,Tự học thầm lặng,False,338,0.574,1,1,1,1
+1,Tự học thầm lặng,False,339,0.616,1,1,1,1
+1,Tự học thầm lặng,False,340,0.138,1,1,1,1
+1,Tự học thầm lặng,False,341,0.058,1,1,1,1
+1,Tự học thầm lặng,False,342,0.357,1,1,1,1
+1,Tự học thầm lặng,False,343,0.477,1,1,1,1
+1,Tự học thầm lặng,False,344,0.159,1,1,1,1
+1,Tự học thầm lặng,False,345,0.069,1,1,1,1
+1,Tự học thầm lặng,False,346,0.266,1,1,1,1
+1,Tự học thầm lặng,False,347,0.225,1,1,1,1
+0,Trầm mặc / Thụ động,False,348,0.621,0,0,0,0
+0,Trầm mặc / Thụ động,False,349,0.691,0,0,0,0
+0,Trầm mặc / Thụ động,False,350,0.679,0,0,0,0
+0,Trầm mặc / Thụ động,False,351,0.741,0,0,0,0
+1,Tự học thầm lặng,False,352,0.186,1,1,1,1
+1,Tự học thầm lặng,False,353,0.278,1,1,1,1
+1,Tự học thầm lặng,False,354,0.432,1,1,1,1
+1,Tự học thầm lặng,False,355,0.475,1,1,1,1
+1,Tự học thầm lặng,False,356,0.444,1,1,1,1
+1,Tự học thầm lặng,False,357,0.291,1,1,1,1
+1,Tự học thầm lặng,False,358,0.516,1,1,1,1
+1,Tự học thầm lặng,False,359,0.584,1,1,1,1
+1,Tự học thầm lặng,False,360,0.273,1,1,1,1
+1,Tự học thầm lặng,False,361,0.216,1,1,1,1
+1,Tự học thầm lặng,False,362,0.435,1,1,1,1
+1,Tự học thầm lặng,False,363,0.44,1,1,1,1
+1,Tự học thầm lặng,False,364,0.635,1,1,1,1
+1,Tự học thầm lặng,False,365,0.876,1,1,1,1
+0,Trầm mặc / Thụ động,False,366,0.277,0,1,0,0
+0,Trầm mặc / Thụ động,False,367,0.078,0,1,1,1
+1,Tự học thầm lặng,False,368,0.266,1,1,1,1
+1,Tự học thầm lặng,False,369,0.602,1,1,1,1
+0,Trầm mặc / Thụ động,False,370,0.501,0,0,0,0
+0,Trầm mặc / Thụ động,False,371,0.57,0,0,0,0
+0,Trầm mặc / Thụ động,True,372,0.298,0,0,0,0
+0,Trầm mặc / Thụ động,True,373,0.344,0,0,0,0
+0,Trầm mặc / Thụ động,False,374,0.582,0,0,0,0
+0,Trầm mặc / Thụ động,False,375,0.57,0,0,0,0
+1,Tự học thầm lặng,False,376,0.011,1,2,2,2
+2,Chủ động toàn diện,False,377,0.156,2,2,2,2
+0,Trầm mặc / Thụ động,True,378,0.096,0,0,2,0
+0,Trầm mặc / Thụ động,True,379,0.12,0,0,2,0
+0,Trầm mặc / Thụ động,True,380,0.293,0,0,0,0
+0,Trầm mặc / Thụ động,True,381,0.33,0,0,0,0
+1,Tự học thầm lặng,False,382,0.749,1,1,1,1
+1,Tự học thầm lặng,False,383,0.794,1,1,1,1
+1,Tự học thầm lặng,False,384,0.586,1,1,1,1
+1,Tự học thầm lặng,False,385,0.568,1,1,1,1
+2,Chủ động toàn diện,False,386,0.066,2,2,2,1
+2,Chủ động toàn diện,False,387,0.069,2,2,2,2
+0,Trầm mặc / Thụ động,False,388,0.709,0,0,0,0
+0,Trầm mặc / Thụ động,False,389,0.677,0,0,0,0
+1,Tự học thầm lặng,False,390,0.572,1,1,1,1
+1,Tự học thầm lặng,False,391,0.497,1,1,1,1
+1,Tự học thầm lặng,False,392,0.489,1,1,1,1
+1,Tự học thầm lặng,False,393,0.43,1,1,1,1
+1,Tự học thầm lặng,False,394,0.423,1,1,1,1
+2,Chủ động toàn diện,False,395,0.495,2,2,2,2
+2,Chủ động toàn diện,False,396,0.031,2,2,2,2
+2,Chủ động toàn diện,False,397,0.477,2,2,2,2
+2,Chủ động toàn diện,False,398,0.775,2,2,2,2
+2,Chủ động toàn diện,False,399,0.741,2,2,2,2
+1,Tự học thầm lặng,False,400,0.529,1,1,1,1
+1,Tự học thầm lặng,False,401,0.474,1,1,1,1
+2,Chủ động toàn diện,False,402,0.872,2,2,2,2
+2,Chủ động toàn diện,False,403,0.739,2,2,2,2
+2,Chủ động toàn diện,False,404,0.641,2,2,2,2
+2,Chủ động toàn diện,False,405,0.759,2,2,2,2
+0,Trầm mặc / Thụ động,False,406,0.65,0,0,0,0
+0,Trầm mặc / Thụ động,False,407,0.671,0,0,0,0
+1,Tự học thầm lặng,False,408,0.512,1,1,1,1
+1,Tự học thầm lặng,False,409,0.533,1,1,1,1
+1,Tự học thầm lặng,False,410,0.639,1,1,1,1
+1,Tự học thầm lặng,False,411,0.582,1,1,1,1
+2,Chủ động toàn diện,False,412,0.271,2,2,2,2
+2,Chủ động toàn diện,False,413,0.847,2,2,2,2
+0,Trầm mặc / Thụ động,False,414,0.617,0,0,0,0
+0,Trầm mặc / Thụ động,False,415,0.662,0,0,0,0
+2,Chủ động toàn diện,False,416,0.662,2,2,2,2
+2,Chủ động toàn diện,False,417,0.741,2,2,2,2
+2,Chủ động toàn diện,False,418,0.826,2,2,2,2
+2,Chủ động toàn diện,False,419,0.669,2,2,2,2
+1,Tự học thầm lặng,False,420,0.669,1,1,1,1
+1,Tự học thầm lặng,False,421,0.547,1,1,1,1
+1,Tự học thầm lặng,False,422,0.594,1,1,2,1
+1,Tự học thầm lặng,False,423,0.565,1,1,2,1
+2,Chủ động toàn diện,False,424,0.821,2,2,2,2
+2,Chủ động toàn diện,False,425,0.766,2,2,2,2
+1,Tự học thầm lặng,False,426,0.477,1,1,1,1
+1,Tự học thầm lặng,False,427,0.369,1,1,1,1
+0,Trầm mặc / Thụ động,False,428,0.752,0,0,0,0
+0,Trầm mặc / Thụ động,False,429,0.733,0,0,0,0
+1,Tự học thầm lặng,False,430,0.306,1,2,2,1
+1,Tự học thầm lặng,False,431,0.188,2,2,2,1
+2,Chủ động toàn diện,False,432,0.674,2,2,2,2
+2,Chủ động toàn diện,False,433,0.737,2,2,2,2
+1,Tự học thầm lặng,False,434,0.313,1,1,1,1
+1,Tự học thầm lặng,False,435,0.158,1,1,1,1
+1,Tự học thầm lặng,False,436,0.192,1,1,1,1
+1,Tự học thầm lặng,False,437,0.313,1,1,1,1
+1,Tự học thầm lặng,False,438,0.232,1,1,1,1
+1,Tự học thầm lặng,False,439,0.148,1,1,1,1
+1,Tự học thầm lặng,False,440,0.101,1,1,1,1
+1,Tự học thầm lặng,False,441,0.152,1,1,1,1
+2,Chủ động toàn diện,False,442,0.848,2,2,2,2
+2,Chủ động toàn diện,False,443,0.701,2,2,2,2
+1,Tự học thầm lặng,False,444,0.245,1,1,2,1
+1,Tự học thầm lặng,False,445,0.153,1,1,2,1
+2,Chủ động toàn diện,False,446,1.0,2,2,2,2
+2,Chủ động toàn diện,False,447,0.849,2,2,2,2
+2,Chủ động toàn diện,False,448,0.791,2,2,2,2
+2,Chủ động toàn diện,False,449,0.891,2,2,2,2
+1,Tự học thầm lặng,False,450,0.194,1,1,1,1
+1,Tự học thầm lặng,False,451,0.215,1,1,1,1
+1,Tự học thầm lặng,False,452,0.344,1,1,1,1
+1,Tự học thầm lặng,False,453,0.354,1,1,1,1
+2,Chủ động toàn diện,False,454,0.445,2,2,2,2
+2,Chủ động toàn diện,False,455,0.108,2,2,2,2
+1,Tự học thầm lặng,False,456,0.485,1,1,1,1
+1,Tự học thầm lặng,False,457,0.587,1,1,1,1
+2,Chủ động toàn diện,False,458,0.792,2,2,2,2
+2,Chủ động toàn diện,False,459,0.859,2,2,2,2
+2,Chủ động toàn diện,False,460,0.819,2,2,2,2
+2,Chủ động toàn diện,False,461,0.805,2,2,2,2
+2,Chủ động toàn diện,False,462,0.835,2,2,2,2
+2,Chủ động toàn diện,False,463,0.774,2,2,2,2
+2,Chủ động toàn diện,False,464,0.424,2,2,2,2
+2,Chủ động toàn diện,False,465,0.471,2,2,2,2
+2,Chủ động toàn diện,False,466,0.458,2,2,2,2
+2,Chủ động toàn diện,False,467,0.475,2,2,2,2
+0,Trầm mặc / Thụ động,True,468,0.434,0,0,0,0
+0,Trầm mặc / Thụ động,True,469,0.425,0,0,0,0
+2,Chủ động toàn diện,False,470,0.291,2,1,1,1
+2,Chủ động toàn diện,False,471,0.492,2,2,2,2
+2,Chủ động toàn diện,False,472,0.793,2,2,2,2
+2,Chủ động toàn diện,False,473,0.788,2,2,2,2
+0,Trầm mặc / Thụ động,False,474,0.696,0,0,0,0
+0,Trầm mặc / Thụ động,False,475,0.7,0,0,0,0
+1,Tự học thầm lặng,False,476,0.554,1,1,1,1
+1,Tự học thầm lặng,False,477,0.735,1,1,1,1
+0,Trầm mặc / Thụ động,False,478,0.504,0,0,1,0
+0,Trầm mặc / Thụ động,True,479,0.394,0,0,1,0

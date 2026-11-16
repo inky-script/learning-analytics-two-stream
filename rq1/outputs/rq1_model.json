@@ -1,0 +1,125 @@
+{
+  "features": [
+    "raisedhands",
+    "VisITedResources",
+    "AnnouncementsView",
+    "Discussion"
+  ],
+  "algorithm": "K-Medoids (PAM-alternate), Euclidean on z-scores",
+  "k": 3,
+  "persona_names": [
+    "Trầm mặc / Thụ động",
+    "Tự học thầm lặng",
+    "Chủ động toàn diện"
+  ],
+  "scaler_mean": [
+    46.775,
+    54.797916666666666,
+    37.91875,
+    43.28333333333333
+  ],
+  "scaler_scale": [
+    30.747144176329616,
+    33.04553039358054,
+    26.583509583402137,
+    27.608930720974246
+  ],
+  "medoids_raw": [
+    [
+      10.0,
+      12.0,
+      17.0,
+      30.0
+    ],
+    [
+      70.0,
+      69.0,
+      35.0,
+      30.0
+    ],
+    [
+      77.0,
+      82.0,
+      74.0,
+      79.0
+    ]
+  ],
+  "medoids_z": [
+    [
+      -1.1960460389134568,
+      -1.2951196775156204,
+      -0.7869070084358228,
+      -0.4811245124840024
+    ],
+    [
+      0.7553547043851812,
+      0.4297731997090973,
+      -0.10979551028967122,
+      -0.4811245124840024
+    ],
+    [
+      0.9830181244366889,
+      0.8231698208305241,
+      1.357279402360324,
+      1.2936635260391687
+    ]
+  ],
+  "medoid_rows": [
+    35,
+    68,
+    446
+  ],
+  "assignment": "persona = argmin_k ||z(x) - medoid_z[k]||; margin = 1 - d1/d2 (< 0.2 = độ tin cậy thấp)",
+  "sub_persona": {
+    "name": "Học đối phó",
+    "rule": "Discussion >= 57.1 AND VisITedResources <= 38.3"
+  },
+  "tree_rules": [
+    {
+      "rule": "VisITedResources ≤ 35.5 VÀ raisedhands ≤ 41.0",
+      "persona": 0,
+      "n": 151,
+      "purity": 1.0
+    },
+    {
+      "rule": "VisITedResources ≤ 35.5 VÀ raisedhands > 41.0",
+      "persona": 1,
+      "n": 18,
+      "purity": 0.4444444444444444
+    },
+    {
+      "rule": "VisITedResources > 35.5 VÀ Discussion ≤ 50.5 VÀ raisedhands ≤ 22.5",
+      "persona": 1,
+      "n": 34,
+      "purity": 0.5882352941176471
+    },
+    {
+      "rule": "VisITedResources > 35.5 VÀ Discussion ≤ 50.5 VÀ raisedhands > 22.5",
+      "persona": 1,
+      "n": 141,
+      "purity": 0.9219858156028369
+    },
+    {
+      "rule": "VisITedResources > 35.5 VÀ Discussion > 50.5 VÀ AnnouncementsView ≤ 29.5",
+      "persona": 1,
+      "n": 18,
+      "purity": 0.6111111111111112
+    },
+    {
+      "rule": "VisITedResources > 35.5 VÀ Discussion > 50.5 VÀ AnnouncementsView > 29.5",
+      "persona": 2,
+      "n": 118,
+      "purity": 0.9576271186440678
+    }
+  ],
+  "stability": {
+    "bootstrap_ARI": 0.8062470389374954,
+    "bootstrap_ARI_sd": 0.10425854504700295,
+    "jaccard": [
+      0.9242651540220729,
+      0.8299028559070553,
+      0.8544104894616429
+    ]
+  },
+  "seed": 42
+}

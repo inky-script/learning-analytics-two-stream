@@ -1,0 +1,5 @@
+admission_grade,prev_qual_grade,cu1_enrolled,cu1_credited,cu1_approval_rate,cu1_grade,cu1_evals_per_unit,cu1_without_eval,debtor,tuition_up_to_date,scholarship,displaced,parent_higher_ed,row
+128.2,133.1,5,0,0.0,0.0,1.0,0,0,1,0,0,0,409
+121.2,132.0,6,0,0.8333333333333334,12.2,1.3333333333333333,0,0,1,0,0,0,1990
+128.6,130.0,6,0,0.8333333333333334,12.0,1.3333333333333333,0,0,1,0,1,0,1373
+128.1,133.0,6,0,1.0,13.0,1.0,0,0,1,1,1,0,3177

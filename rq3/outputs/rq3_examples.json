@@ -1,0 +1,164 @@
+{
+ "SV-A (Minh)": {
+  "input": {
+   "behavior": {
+    "raisedhands": 8,
+    "VisITedResources": 10,
+    "AnnouncementsView": 12,
+    "Discussion": 25
+   },
+   "risk": {
+    "admission_grade": 121,
+    "prev_qual_grade": 125,
+    "cu1_enrolled": 6,
+    "cu1_approved": 2,
+    "cu1_evaluations": 8,
+    "cu1_grade": 10.8,
+    "debtor": 1,
+    "tuition_up_to_date": 0,
+    "scholarship": 0,
+    "displaced": 0,
+    "mother_qual": 1,
+    "father_qual": 19
+   }
+  },
+  "persona": 0,
+  "persona_margin": 0.903,
+  "doipho": false,
+  "persona_dist": [
+   0.276,
+   2.835,
+   4.364
+  ],
+  "risk_cluster": 2,
+  "risk_group": "B",
+  "risk_margin": 0.871,
+  "risk_dist": [
+   0.478,
+   0.171,
+   0.022,
+   0.343,
+   0.421,
+   0.505
+  ],
+  "rules": [
+   "R-P1B"
+  ],
+  "priority": 1,
+  "priority_name": "Khẩn cấp",
+  "cell": [
+   "Tài chính trước – tái kết nối sau",
+   "Thông tin quỹ hỗ trợ/gia hạn học phí; micro-video ngắn",
+   "Danh sách SV vắng tương tác; tránh giao bài nặng trong 2 tuần",
+   "Thẻ ĐỎ + nhãn TÀI CHÍNH: chuyển phòng CTSV trong 48 giờ"
+  ]
+ },
+ "SV-B (Lan)": {
+  "input": {
+   "behavior": {
+    "raisedhands": 65,
+    "VisITedResources": 85,
+    "AnnouncementsView": 40,
+    "Discussion": 22
+   },
+   "risk": {
+    "admission_grade": 132,
+    "prev_qual_grade": 138,
+    "cu1_enrolled": 6,
+    "cu1_approved": 0,
+    "cu1_evaluations": 7,
+    "cu1_grade": 0.0,
+    "debtor": 0,
+    "tuition_up_to_date": 1,
+    "scholarship": 0,
+    "displaced": 1,
+    "mother_qual": 1,
+    "father_qual": 1
+   }
+  },
+  "persona": 1,
+  "persona_margin": 0.749,
+  "doipho": false,
+  "persona_dist": [
+   2.985,
+   0.617,
+   2.461
+  ],
+  "risk_cluster": 0,
+  "risk_group": "A",
+  "risk_margin": 0.656,
+  "risk_dist": [
+   0.037,
+   0.307,
+   0.463,
+   0.185,
+   0.108,
+   0.192
+  ],
+  "rules": [
+   "R-P2A"
+  ],
+  "priority": 1,
+  "priority_name": "Khẩn cấp",
+  "cell": [
+   "Đọc nhiều nhưng chưa đạt – sửa chiến lược học",
+   "Quiz tự kiểm tra, ví dụ giải mẫu, nhóm học 3–4 người",
+   "Chẩn đoán lỗ hổng kiến thức theo môn trượt; gợi ý phụ đạo",
+   "Thẻ ĐỎ: phụ đạo môn, kỹ năng học đại học"
+  ]
+ },
+ "SV-C (Huy)": {
+  "input": {
+   "behavior": {
+    "raisedhands": 80,
+    "VisITedResources": 84,
+    "AnnouncementsView": 72,
+    "Discussion": 81
+   },
+   "risk": {
+    "admission_grade": 135,
+    "prev_qual_grade": 140,
+    "cu1_enrolled": 6,
+    "cu1_approved": 4,
+    "cu1_evaluations": 8,
+    "cu1_grade": 12.5,
+    "debtor": 0,
+    "tuition_up_to_date": 0,
+    "scholarship": 0,
+    "displaced": 1,
+    "mother_qual": 19,
+    "father_qual": 37
+   }
+  },
+  "persona": 2,
+  "persona_margin": 0.935,
+  "doipho": false,
+  "persona_dist": [
+   4.198,
+   2.379,
+   0.155
+  ],
+  "risk_cluster": 1,
+  "risk_group": "B",
+  "risk_margin": 0.304,
+  "risk_dist": [
+   0.286,
+   0.124,
+   0.273,
+   0.248,
+   0.178,
+   0.26
+  ],
+  "rules": [
+   "R-P3B"
+  ],
+  "priority": 1,
+  "priority_name": "Khẩn cấp",
+  "cell": [
+   "Ưu tiên giữ chân – tài chính khẩn",
+   "Thông tin hỗ trợ tài chính; cơ hội trợ giảng/peer-mentor có thù lao",
+   "Đề cử vai trò peer-mentor",
+   "Thẻ ĐỎ + nhãn TÀI CHÍNH: chuyển CTSV trong 48 giờ, ưu tiên việc làm trong trường"
+  ]
+ }
+}

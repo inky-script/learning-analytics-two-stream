@@ -1,0 +1,62 @@
+{
+ "coverage": {
+  "cells": 12,
+  "expected": 12,
+  "complete": true
+ },
+ "rq1_persona_agreement": 1.0,
+ "rq1_subpersona_agreement": 1.0,
+ "rq1_tree_rule_cv_accuracy": 0.8895833333333333,
+ "rq2_cluster_agreement": 1.0,
+ "rq2_tier_rule_cv_accuracy": 0.9484629294755877,
+ "risk_group_dropout": {
+  "A": {
+   "n": 491,
+   "dropout": 0.725050916496945
+  },
+  "B": {
+   "n": 550,
+   "dropout": 0.8527272727272728
+  },
+  "C": {
+   "n": 2539,
+   "dropout": 0.20795588814493896
+  },
+  "D": {
+   "n": 844,
+   "dropout": 0.08056872037914692
+  }
+ },
+ "persona_class": {
+  "P1": {
+   "L": 64.80446927374301,
+   "H": 2.793296089385475
+  },
+  "P2": {
+   "L": 6.358381502890173,
+   "H": 38.72832369942196
+  },
+  "P3": {
+   "L": 0.0,
+   "H": 54.6875
+  }
+ },
+ "workload_if_independent": {
+  "Cao": 0.21402247212176007,
+  "Duy trì": 0.11963343881856542,
+  "Khẩn cấp": 0.23530741410488243,
+  "Theo dõi": 0.43103667495479203
+ },
+ "persona_margin_low_share": 0.18125
+}
+
+SV-A (Minh): persona P1 (margin 0.903), rủi ro R3/B (margin 0.871), luật ['R-P1B'], ưu tiên Khẩn cấp
+  -> Tài chính trước – tái kết nối sau
+
+SV-B (Lan): persona P2 (margin 0.749), rủi ro R1/A (margin 0.656), luật ['R-P2A'], ưu tiên Khẩn cấp
+  -> Đọc nhiều nhưng chưa đạt – sửa chiến lược học
+
+SV-C (Huy): persona P3 (margin 0.935), rủi ro R2/B (margin 0.304), luật ['R-P3B'], ưu tiên Khẩn cấp
+  -> Ưu tiên giữ chân – tài chính khẩn
+
+Da luu: F:\image_restoration-main\learning_analytics\rq3\outputs

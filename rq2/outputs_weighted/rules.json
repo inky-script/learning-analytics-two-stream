@@ -1,0 +1,213 @@
+{
+ "tree": {
+  "cv_accuracy": 0.9265370705244123,
+  "cv_macro_f1": 0.8808330261017946,
+  "cv_kappa": 0.9058367155731127,
+  "train_accuracy": 0.9272151898734177,
+  "importances": {
+   "cu1_approval_rate": 0.14722498540458642,
+   "cu1_grade": 0.09175094974723541,
+   "debtor": 0.0519120901580422,
+   "tuition_up_to_date": 0.1605187570358667,
+   "scholarship": 0.2948451286039825,
+   "displaced": 0.2493091886629886
+  }
+ },
+ "leaves": [
+  {
+   "rule": "displaced = 0 VÀ tuition_up_to_date = 0 VÀ debtor = 0",
+   "cluster": 1,
+   "n": 160,
+   "purity": 1.0
+  },
+  {
+   "rule": "displaced = 0 VÀ tuition_up_to_date = 0 VÀ debtor = 1",
+   "cluster": 2,
+   "n": 147,
+   "purity": 1.0
+  },
+  {
+   "rule": "displaced = 0 VÀ tuition_up_to_date = 1 VÀ cu1_grade ≤ 5.0 VÀ cu1_evals_per_unit ≤ 1.9",
+   "cluster": 0,
+   "n": 212,
+   "purity": 0.9386792452830188
+  },
+  {
+   "rule": "displaced = 0 VÀ tuition_up_to_date = 1 VÀ cu1_grade ≤ 5.0 VÀ cu1_evals_per_unit > 1.9",
+   "cluster": 3,
+   "n": 32,
+   "purity": 0.5
+  },
+  {
+   "rule": "displaced = 0 VÀ tuition_up_to_date = 1 VÀ cu1_grade > 5.0 VÀ scholarship = 0",
+   "cluster": 3,
+   "n": 1064,
+   "purity": 0.9755639097744361
+  },
+  {
+   "rule": "displaced = 0 VÀ tuition_up_to_date = 1 VÀ cu1_grade > 5.0 VÀ scholarship = 1",
+   "cluster": 5,
+   "n": 383,
+   "purity": 0.608355091383812
+  },
+  {
+   "rule": "displaced = 1 VÀ scholarship = 0 VÀ cu1_approval_rate ≤ 6% VÀ tuition_up_to_date = 0",
+   "cluster": 1,
+   "n": 82,
+   "purity": 0.47560975609756095
+  },
+  {
+   "rule": "displaced = 1 VÀ scholarship = 0 VÀ cu1_approval_rate ≤ 6% VÀ tuition_up_to_date = 1",
+   "cluster": 0,
+   "n": 221,
+   "purity": 1.0
+  },
+  {
+   "rule": "displaced = 1 VÀ scholarship = 0 VÀ cu1_approval_rate > 6% VÀ tuition_up_to_date = 0",
+   "cluster": 1,
+   "n": 115,
+   "purity": 0.5130434782608696
+  },
+  {
+   "rule": "displaced = 1 VÀ scholarship = 0 VÀ cu1_approval_rate > 6% VÀ tuition_up_to_date = 1",
+   "cluster": 4,
+   "n": 1336,
+   "purity": 1.0
+  },
+  {
+   "rule": "displaced = 1 VÀ scholarship = 1 VÀ cu1_approval_rate ≤ 7%",
+   "cluster": 0,
+   "n": 50,
+   "purity": 0.86
+  },
+  {
+   "rule": "displaced = 1 VÀ scholarship = 1 VÀ cu1_approval_rate > 7% VÀ debtor = 0",
+   "cluster": 5,
+   "n": 591,
+   "purity": 0.9949238578680203
+  },
+  {
+   "rule": "displaced = 1 VÀ scholarship = 1 VÀ cu1_approval_rate > 7% VÀ debtor = 1",
+   "cluster": 5,
+   "n": 31,
+   "purity": 0.7419354838709677
+  }
+ ],
+ "tiers": {
+  "map": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 1,
+   "4": 1,
+   "5": 2
+  },
+  "names": [
+   "Rất cao",
+   "Trung bình",
+   "Thấp"
+  ],
+  "n": [
+   1041,
+   2539,
+   844
+  ],
+  "dropout": [
+   0.792507204610951,
+   0.20795588814493896,
+   0.08056872037914692
+  ]
+ },
+ "tier_tree": {
+  "cv_accuracy": 0.9484629294755877,
+  "cv_kappa": 0.912836113518235,
+  "leaves": [
+   {
+    "rule": "scholarship = 0 VÀ cu1_grade ≤ 5.0 VÀ cu1_evals_per_unit ≤ 1.9",
+    "tier": 0,
+    "n": 572,
+    "purity": 0.993006993006993,
+    "dropout": 0.8269230769230769
+   },
+   {
+    "rule": "scholarship = 0 VÀ cu1_grade ≤ 5.0 VÀ cu1_evals_per_unit > 1.9",
+    "tier": 0,
+    "n": 72,
+    "purity": 0.7916666666666666,
+    "dropout": 0.8472222222222222
+   },
+   {
+    "rule": "scholarship = 0 VÀ cu1_grade > 5.0 VÀ tuition_up_to_date = 0",
+    "tier": 0,
+    "n": 281,
+    "purity": 1.0,
+    "dropout": 0.8362989323843416
+   },
+   {
+    "rule": "scholarship = 0 VÀ cu1_grade > 5.0 VÀ tuition_up_to_date = 1",
+    "tier": 1,
+    "n": 2400,
+    "purity": 0.9891666666666666,
+    "dropout": 0.21583333333333332
+   },
+   {
+    "rule": "scholarship = 1 VÀ cu1_grade ≤ 4.9",
+    "tier": 0,
+    "n": 74,
+    "purity": 0.9864864864864865,
+    "dropout": 0.4864864864864865
+   },
+   {
+    "rule": "scholarship = 1 VÀ cu1_grade > 4.9 VÀ displaced = 0",
+    "tier": 2,
+    "n": 403,
+    "purity": 0.5781637717121588,
+    "dropout": 0.08436724565756824
+   },
+   {
+    "rule": "scholarship = 1 VÀ cu1_grade > 4.9 VÀ displaced = 1",
+    "tier": 2,
+    "n": 622,
+    "purity": 0.9823151125401929,
+    "dropout": 0.10289389067524116
+   }
+  ]
+ },
+ "equal_vs_weighted": {
+  "ARI": 0.8126334408613209,
+  "crosstab": [
+   [
+    448,
+    108,
+    95,
+    23,
+    0,
+    0
+   ],
+   [
+    0,
+    86,
+    118,
+    1180,
+    0,
+    0
+   ],
+   [
+    0,
+    59,
+    56,
+    0,
+    1336,
+    0
+   ],
+   [
+    43,
+    9,
+    19,
+    0,
+    0,
+    844
+   ]
+  ]
+ }
+}

@@ -1,0 +1,5 @@
+﻿algorithm,silhouette,calinski_harabasz,davies_bouldin,ARI_vs_main,cramers_V_Class
+K-Medoids (chính),0.3517,362.1683,1.1019,1.0,0.5058
+K-Means,0.3606,368.9354,1.0963,0.8542,0.4961
+GMM,0.3306,325.0074,1.1525,0.7305,0.4865
+Hierarchical (Ward),0.3093,306.9463,1.23,0.6339,0.484

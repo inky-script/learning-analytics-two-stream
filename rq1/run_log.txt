@@ -1,0 +1,220 @@
+C:\Users\Admin\AppData\Local\Programs\Python\Python310\lib\site-packages\sklearn\utils\validation.py:2749: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+C:\Users\Admin\AppData\Local\Programs\Python\Python310\lib\site-packages\sklearn\utils\validation.py:2749: UserWarning: X does not have valid feature names, but StandardScaler was fitted with feature names
+  warnings.warn(
+N = 480, missing = 0, trung lap = 2
+
+PCA loadings:
+                      PC1    PC2    PC3    PC4
+raisedhands        0.875 -0.200  0.135 -0.423
+VisITedResources   0.831 -0.354  0.274  0.334
+AnnouncementsView  0.858  0.012 -0.509  0.081
+Discussion         0.568  0.807  0.161  0.041 
+Phuong sai giai thich: [0.6271, 0.2039, 0.0945, 0.0745]
+k=2: sil=0.391 ARI=0.866 minJ=0.93
+k=3: sil=0.352 ARI=0.814 minJ=0.84
+k=4: sil=0.310 ARI=0.614 minJ=0.46
+k=5: sil=0.320 ARI=0.742 minJ=0.70
+k=6: sil=0.325 ARI=0.701 minJ=0.30
+k=7: sil=0.305 ARI=0.607 minJ=0.38
+k=8: sil=0.264 ARI=0.565 minJ=0.38
+
+Sil->2 DB->2 BIC->4 minJaccard->2 ==> k = 3
+
+Persona:
+                                                0                    1                      2
+persona                   P1 Trầm mặc / Thụ động  P2 Tự học thầm lặng  P3 Chủ động toàn diện
+n                                            179                  173                    128
+medoid_row                                    35                   68                    446
+medoid_raisedhands                          10.0                 70.0                   77.0
+medoid_VisITedResources                     12.0                 69.0                   82.0
+medoid_AnnouncementsView                    17.0                 35.0                   74.0
+medoid_Discussion                           30.0                 30.0                   79.0
+mean_raisedhands                            15.9                 59.0                   73.4
+mean_VisITedResources                       17.9                 75.6                   78.3
+mean_AnnouncementsView                      17.4                 37.4                   67.4
+mean_Discussion                             34.0                 29.3                   75.1
+z_raisedhands                               -1.0                  0.4                   0.87
+z_VisITedResources                         -1.12                 0.63                   0.71
+z_AnnouncementsView                        -0.77                -0.02                   1.11
+z_Discussion                               -0.34                 -0.5                   1.15
+
+Kruskal:
+              feature         H    p  epsilon_sq
+0        raisedhands  289.2359  0.0      0.6022
+1   VisITedResources  308.0475  0.0      0.6416
+2  AnnouncementsView  257.0533  0.0      0.5347
+3         Discussion  210.6903  0.0      0.4375
+
+Cap persona:
+               feature   pair  p_bonf   r_rb
+0         raisedhands  P1–P2     0.0  0.857
+1         raisedhands  P1–P3     0.0  0.961
+2         raisedhands  P2–P3     0.0  0.367
+3    VisITedResources  P1–P2     0.0  0.954
+4    VisITedResources  P1–P3     0.0  0.960
+5    VisITedResources  P2–P3     1.0  0.042
+6   AnnouncementsView  P1–P2     0.0  0.589
+7   AnnouncementsView  P1–P3     0.0  0.944
+8   AnnouncementsView  P2–P3     0.0  0.708
+9          Discussion  P1–P2     1.0 -0.045
+10         Discussion  P1–P3     0.0  0.793
+11         Discussion  P2–P3     0.0  0.935
+
+Silhouette=0.352; bootstrap ARI=0.806±0.104; Jaccard=[0.924 0.83  0.854]
+Margin: {'mean': 0.4912194198565629, 'share_below_0_2': 0.18125, 'by_cluster': [0.09497206703910614, 0.2543352601156069, 0.203125]}
+
+So sanh thuat toan:
+              algorithm  silhouette  calinski_harabasz  davies_bouldin  ARI_vs_main  cramers_V_Class            sizes
+0    K-Medoids (chính)       0.352            362.168           1.102        1.000            0.506  [179, 173, 128]
+1              K-Means       0.361            368.935           1.096        0.854            0.496  [189, 153, 138]
+2                  GMM       0.331            325.007           1.153        0.730            0.486  [165, 185, 130]
+3  Hierarchical (Ward)       0.309            306.946           1.230        0.634            0.484  [144, 185, 151]
+
+Tai lap:
+                         K-Means    GMM  Hierarchical (Ward)  Bootstrap Jaccard (K-Medoids)
+P1 Trầm mặc / Thụ động    0.927  0.870                0.804                          0.924
+P2 Tự học thầm lặng       0.863  0.799                0.729                          0.830
+P3 Chủ động toàn diện     0.928  0.792                0.755                          0.854
+
+Do nhay tien xu ly:
+                 preprocessing  silhouette_own  ARI_vs_main  agreement   J_P1   J_P2   J_P3  cramers_V_Class
+0  Standard (z-score) – chính           0.352        1.000      1.000  1.000  1.000  1.000            0.506
+1               Min-Max [0,1]           0.337        0.661      0.871  0.883  0.706  0.728            0.516
+2         Robust (median/IQR)           0.329        0.674      0.877  0.889  0.720  0.736            0.508
+3          log(1+x) + z-score           0.276        0.602      0.848  0.764  0.676  0.780            0.541
+4                √x + z-score           0.324        0.764      0.912  0.916  0.789  0.810            0.516
+
+Hoc doi pho: Discussion >= 57.1 & Resources <= 38.3: n = 28 {'thr_disc': 57.08779869382045, 'thr_res': 38.27515146987639, 'n': 28, 'pct': 5.833333333333333, 'by_persona': [25, 0, 3], 'mean': {'raisedhands': 20.535714285714285, 'VisITedResources': 16.035714285714285, 'AnnouncementsView': 18.571428571428573, 'Discussion': 81.14285714285714}, 'class_pct': [67.85714285714286, 28.57142857142857, 3.571428571428571], 'absence_above7': 78.57142857142857, 'host': 0, 'host_rest_class_pct': [62.98701298701299, 33.76623376623377, 3.2467532467532463], 'host_rest_n': 154, 'test_vs_host': {'chi2': np.float64(2.0068360949395436), 'p': np.float64(0.36662415830869904), 'dof': 2, 'V': 0.10588377983461154}}
+
+Cay quyet dinh: {'cv_accuracy': 0.8895833333333333, 'cv_macro_f1': 0.8925852883575057, 'cv_kappa': 0.8322320262730978, 'train_accuracy': 0.9020833333333333, 'importances': {'raisedhands': 0.069, 'VisITedResources': 0.498, 'AnnouncementsView': 0.063, 'Discussion': 0.37}}
+|--- VisITedResources <= 35.5
+|   |--- raisedhands <= 41.0
+|   |   |--- class: 0
+|   |--- raisedhands >  41.0
+|   |   |--- class: 1
+|--- VisITedResources >  35.5
+|   |--- Discussion <= 50.5
+|   |   |--- raisedhands <= 22.5
+|   |   |   |--- class: 1
+|   |   |--- raisedhands >  22.5
+|   |   |   |--- class: 1
+|   |--- Discussion >  50.5
+|   |   |--- AnnouncementsView <= 29.5
+|   |   |   |--- class: 1
+|   |   |--- AnnouncementsView >  29.5
+|   |   |   |--- class: 2
+
+{'rule': 'VisITedResources ≤ 35.5 VÀ raisedhands ≤ 41.0', 'persona': 0, 'n': 151, 'purity': 1.0}
+{'rule': 'VisITedResources ≤ 35.5 VÀ raisedhands > 41.0', 'persona': 1, 'n': 18, 'purity': 0.4444444444444444}
+{'rule': 'VisITedResources > 35.5 VÀ Discussion ≤ 50.5 VÀ raisedhands ≤ 22.5', 'persona': 1, 'n': 34, 'purity': 0.5882352941176471}
+{'rule': 'VisITedResources > 35.5 VÀ Discussion ≤ 50.5 VÀ raisedhands > 22.5', 'persona': 1, 'n': 141, 'purity': 0.9219858156028369}
+{'rule': 'VisITedResources > 35.5 VÀ Discussion > 50.5 VÀ AnnouncementsView ≤ 29.5', 'persona': 1, 'n': 18, 'purity': 0.6111111111111112}
+{'rule': 'VisITedResources > 35.5 VÀ Discussion > 50.5 VÀ AnnouncementsView > 29.5', 'persona': 2, 'n': 118, 'purity': 0.9576271186440678}
+
+Hau nghiem:
+              variable      chi2  dof       p  cramers_V  pct_expected_lt5
+0               Class  245.5620    4  0.0000     0.5058               0.0
+1  StudentAbsenceDays  118.6240    2  0.0000     0.4971               0.0
+2              gender   17.8126    2  0.0001     0.1926               0.0
+3         NationalITy   65.7273    8  0.0000     0.2617               0.0
+4             StageID   25.1049    4  0.0000     0.1617               0.0
+5            Semester   20.2858    2  0.0000     0.2056               0.0
+6               Topic  140.2019   22  0.0000     0.3822               0.0
+
+Persona theo Topic (%):
+ persona_id     0     1     2
+Topic                       
+IT          64.2  26.3   9.5
+French      27.7  63.1   9.2
+Arabic      42.4  37.3  20.3
+Science     35.3  11.8  52.9
+English     33.3  37.8  28.9
+Biology     13.3  36.7  50.0
+Spanish     44.0  40.0  16.0
+Chemistry   25.0  58.3  16.7
+Geology      0.0  50.0  50.0
+Quran       18.2  50.0  31.8
+Math        57.1  19.0  23.8
+History     26.3   0.0  73.7
+
+Kiem tra k = 4:
+{'algorithm': 'K-Means', 'bootstrap_ARI': 0.885, 'min_jaccard': 0.771, 'mean_jaccard': 0.886, 'social_cluster_n': 72, 'social_disc': 66.139, 'social_res': 29.167, 'social_replication_max': 0.258, 'social_replication': {'GMM': 0.25824175824175827, 'K-Medoids': 0.2538860103626943, 'Hierarchical (Ward)': 0.16756756756756758}}
+{'algorithm': 'GMM', 'bootstrap_ARI': 0.591, 'min_jaccard': 0.561, 'mean_jaccard': 0.687, 'social_cluster_n': 105, 'social_disc': 31.829, 'social_res': 10.048, 'social_replication_max': 0.717, 'social_replication': {'K-Means': 0.5263157894736842, 'K-Medoids': 0.6176470588235294, 'Hierarchical (Ward)': 0.7172413793103448}}
+{'algorithm': 'K-Medoids', 'bootstrap_ARI': 0.584, 'min_jaccard': 0.449, 'mean_jaccard': 0.621, 'social_cluster_n': 170, 'social_disc': 33.888, 'social_res': 15.318, 'social_replication_max': 0.815, 'social_replication': {'K-Means': 0.6779661016949152, 'GMM': 0.6176470588235294, 'Hierarchical (Ward)': 0.815028901734104}}
+
+Leave-one-feature-out:
+              dropped  silhouette  ARI_vs_main  agreement   J_P1   J_P2   J_P3  cramers_V_Class
+0        raisedhands       0.389        0.737      0.908  0.812  0.812  0.890            0.470
+1   VisITedResources       0.367        0.636      0.865  0.748  0.672  0.908            0.427
+2  AnnouncementsView       0.418        0.737      0.902  0.893  0.766  0.795            0.496
+3         Discussion       0.441        0.592      0.817  0.923  0.585  0.575            0.510
+
+Theo hoc ky: {
+ "F": {
+  "n": 245,
+  "ARI_within": 0.6839398103139096,
+  "agreement_within": 0.8734693877551021,
+  "mean_raw": [
+   [
+    13.728155339805825,
+    13.679611650485437,
+    10.941747572815533,
+    32.41747572815534
+   ],
+   [
+    52.1958762886598,
+    71.12371134020619,
+    32.18556701030928,
+    41.7319587628866
+   ],
+   [
+    81.4888888888889,
+    83.2,
+    71.33333333333333,
+    68.68888888888888
+   ]
+  ],
+  "sizes": [
+   103,
+   97,
+   45
+  ],
+  "ARI_cross_from_S": 0.7657546608074304,
+  "agreement_cross_from_S": 0.9020408163265307
+ },
+ "S": {
+  "n": 235,
+  "ARI_within": 0.7358304894109244,
+  "agreement_within": 0.9063829787234042,
+  "mean_raw": [
+   [
+    20.463768115942027,
+    21.71014492753623,
+    26.347826086956523,
+    30.52173913043478
+   ],
+   [
+    56.3768115942029,
+    73.98550724637681,
+    32.31884057971015,
+    26.202898550724637
+   ],
+   [
+    72.22680412371135,
+    78.84536082474227,
+    69.01030927835052,
+    65.81443298969072
+   ]
+  ],
+  "sizes": [
+   69,
+   69,
+   97
+  ],
+  "ARI_cross_from_F": 0.605191278348987,
+  "agreement_cross_from_F": 0.8553191489361702
+ }
+}
+
+Da luu ket qua vao F:\image_restoration-main\learning_analytics\rq1\outputs

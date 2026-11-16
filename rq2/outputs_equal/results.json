@@ -1,0 +1,791 @@
+{
+ "n": 4424,
+ "target_counts": [
+  1421,
+  794,
+  2209
+ ],
+ "scheme": "equal",
+ "weights": {
+  "admission_grade": 0.07692307692307693,
+  "prev_qual_grade": 0.07692307692307693,
+  "cu1_enrolled": 0.07692307692307693,
+  "cu1_credited": 0.07692307692307693,
+  "cu1_approval_rate": 0.07692307692307693,
+  "cu1_grade": 0.07692307692307693,
+  "cu1_evals_per_unit": 0.07692307692307693,
+  "cu1_without_eval": 0.07692307692307693,
+  "debtor": 0.07692307692307693,
+  "tuition_up_to_date": 0.07692307692307693,
+  "scholarship": 0.07692307692307693,
+  "displaced": 0.07692307692307693,
+  "parent_higher_ed": 0.07692307692307693
+ },
+ "groups": {
+  "Học thuật": [
+   "admission_grade",
+   "prev_qual_grade",
+   "cu1_enrolled",
+   "cu1_credited",
+   "cu1_approval_rate",
+   "cu1_grade",
+   "cu1_evals_per_unit",
+   "cu1_without_eval"
+  ],
+  "Tài chính": [
+   "debtor",
+   "tuition_up_to_date"
+  ],
+  "Hỗ trợ / bối cảnh": [
+   "scholarship",
+   "displaced",
+   "parent_higher_ed"
+  ]
+ },
+ "group_weights": null,
+ "features": {
+  "numeric": [
+   "admission_grade",
+   "prev_qual_grade",
+   "cu1_enrolled",
+   "cu1_credited",
+   "cu1_approval_rate",
+   "cu1_grade",
+   "cu1_evals_per_unit",
+   "cu1_without_eval"
+  ],
+  "binary": [
+   "debtor",
+   "tuition_up_to_date",
+   "scholarship",
+   "displaced",
+   "parent_higher_ed"
+  ],
+  "labels": {
+   "admission_grade": "Điểm xét tuyển",
+   "prev_qual_grade": "Điểm bằng cấp trước",
+   "cu1_enrolled": "Số môn đăng ký HK1",
+   "cu1_credited": "Số môn được công nhận HK1",
+   "cu1_approval_rate": "Tỷ lệ môn đạt HK1",
+   "cu1_grade": "Điểm TB HK1 (0–20)",
+   "cu1_evals_per_unit": "Số lần đánh giá / môn HK1",
+   "cu1_without_eval": "Số môn không dự thi HK1",
+   "debtor": "Đang nợ (Debtor)",
+   "tuition_up_to_date": "Đóng học phí đúng hạn",
+   "scholarship": "Có học bổng",
+   "displaced": "Học xa nhà (Displaced)",
+   "parent_higher_ed": "Cha/mẹ có bằng ĐH"
+  }
+ },
+ "excluded": {
+  "Mục tiêu (tách riêng)": [
+   "Target"
+  ],
+  "Học kỳ 2 (rò rỉ thông tin tương lai)": [
+   "Curricular units 2nd sem (credited)",
+   "Curricular units 2nd sem (enrolled)",
+   "Curricular units 2nd sem (evaluations)",
+   "Curricular units 2nd sem (approved)",
+   "Curricular units 2nd sem (grade)",
+   "Curricular units 2nd sem (without evaluations)"
+  ],
+  "Nhân khẩu học (chỉ dùng hậu nghiệm)": [
+   "Gender",
+   "Age at enrollment",
+   "Nacionality",
+   "International",
+   "Marital status"
+  ],
+  "Vĩ mô cấp khóa tuyển (không phải đặc trưng cá nhân)": [
+   "Unemployment rate",
+   "Inflation rate",
+   "GDP"
+  ],
+  "Định danh/hành chính, nhiều mức": [
+   "Application mode",
+   "Application order",
+   "Course",
+   "Daytime/evening attendance",
+   "Previous qualification",
+   "Mother's occupation",
+   "Father's occupation",
+   "Educational special needs"
+  ]
+ },
+ "k_selection": [
+  {
+   "k": 2,
+   "cost": 590.8341,
+   "silhouette": 0.2884,
+   "stab_ARI": 0.9376,
+   "min_jaccard": 0.9545,
+   "min_cluster_n": 1998
+  },
+  {
+   "k": 3,
+   "cost": 524.5511,
+   "silhouette": 0.3225,
+   "stab_ARI": 0.7682,
+   "min_jaccard": 0.6094,
+   "min_cluster_n": 724
+  },
+  {
+   "k": 4,
+   "cost": 470.7395,
+   "silhouette": 0.3029,
+   "stab_ARI": 0.8135,
+   "min_jaccard": 0.7569,
+   "min_cluster_n": 674
+  },
+  {
+   "k": 5,
+   "cost": 445.6602,
+   "silhouette": 0.3143,
+   "stab_ARI": 0.7446,
+   "min_jaccard": 0.552,
+   "min_cluster_n": 310
+  },
+  {
+   "k": 6,
+   "cost": 416.1579,
+   "silhouette": 0.2926,
+   "stab_ARI": 0.6313,
+   "min_jaccard": 0.387,
+   "min_cluster_n": 329
+  },
+  {
+   "k": 7,
+   "cost": 385.9901,
+   "silhouette": 0.3281,
+   "stab_ARI": 0.7032,
+   "min_jaccard": 0.5016,
+   "min_cluster_n": 275
+  },
+  {
+   "k": 8,
+   "cost": 386.2657,
+   "silhouette": 0.3371,
+   "stab_ARI": 0.6671,
+   "min_jaccard": 0.1001,
+   "min_cluster_n": 121
+  }
+ ],
+ "K": 4,
+ "stability": {
+  "ARI": 0.7700291527012392,
+  "jaccard": [
+   0.757916112598634,
+   0.8628074719568409,
+   0.8333423030709501,
+   0.6674342361775253
+  ]
+ },
+ "silhouette": 0.3028660714626312,
+ "silhouette_by_cluster": [
+  0.28206729888916016,
+  0.20185869932174683,
+  0.3884631395339966,
+  0.3352281153202057
+ ],
+ "fin_flag_pct": [
+  35.75667655786351,
+  20.158959537572255,
+  12.749827705031013,
+  8.743169398907105
+ ],
+ "profiles": [
+  {
+   "id": 0,
+   "n": 674,
+   "pct": 15.23508137432188,
+   "medoid_row": 409,
+   "mean": {
+    "admission_grade": 126.25519287833828,
+    "prev_qual_grade": 132.21750741839764,
+    "cu1_enrolled": 4.373887240356083,
+    "cu1_credited": 0.0,
+    "cu1_approval_rate": 0.001619683481701286,
+    "cu1_grade": 0.08902077151335312,
+    "cu1_evals_per_unit": 0.7444432669210117,
+    "cu1_without_eval": 0.27299703264094954,
+    "debtor": 0.17655786350148367,
+    "tuition_up_to_date": 0.6958456973293768,
+    "scholarship": 0.03857566765578635,
+    "displaced": 0.4495548961424332,
+    "parent_higher_ed": 0.21364985163204747
+   },
+   "medoid": {
+    "admission_grade": 128.2,
+    "prev_qual_grade": 133.1,
+    "cu1_enrolled": 5.0,
+    "cu1_credited": 0.0,
+    "cu1_approval_rate": 0.0,
+    "cu1_grade": 0.0,
+    "cu1_evals_per_unit": 1.0,
+    "cu1_without_eval": 0.0,
+    "debtor": 0.0,
+    "tuition_up_to_date": 1.0,
+    "scholarship": 0.0,
+    "displaced": 0.0,
+    "parent_higher_ed": 0.0
+   }
+  },
+  {
+   "id": 1,
+   "n": 1384,
+   "pct": 31.28390596745027,
+   "medoid_row": 1990,
+   "mean": {
+    "admission_grade": 126.50592485549134,
+    "prev_qual_grade": 132.08518786127166,
+    "cu1_enrolled": 6.830202312138728,
+    "cu1_credited": 1.2868497109826589,
+    "cu1_approval_rate": 0.7828306308712634,
+    "cu1_grade": 12.489662953584222,
+    "cu1_evals_per_unit": 1.5020433295408577,
+    "cu1_without_eval": 0.13222543352601157,
+    "debtor": 0.13945086705202311,
+    "tuition_up_to_date": 0.8742774566473989,
+    "scholarship": 0.11416184971098266,
+    "displaced": 0.0,
+    "parent_higher_ed": 0.19291907514450868
+   },
+   "medoid": {
+    "admission_grade": 121.2,
+    "prev_qual_grade": 132.0,
+    "cu1_enrolled": 6.0,
+    "cu1_credited": 0.0,
+    "cu1_approval_rate": 0.8333333333333334,
+    "cu1_grade": 12.2,
+    "cu1_evals_per_unit": 1.3333333333333333,
+    "cu1_without_eval": 0.0,
+    "debtor": 0.0,
+    "tuition_up_to_date": 1.0,
+    "scholarship": 0.0,
+    "displaced": 0.0,
+    "parent_higher_ed": 0.0
+   }
+  },
+  {
+   "id": 2,
+   "n": 1451,
+   "pct": 32.798372513562384,
+   "medoid_row": 1373,
+   "mean": {
+    "admission_grade": 126.86009648518264,
+    "prev_qual_grade": 131.98084079944866,
+    "cu1_enrolled": 6.587870434183322,
+    "cu1_credited": 0.6912474155754652,
+    "cu1_approval_rate": 0.8259556447727892,
+    "cu1_grade": 12.690733334527524,
+    "cu1_evals_per_unit": 1.4197372312556569,
+    "cu1_without_eval": 0.1357684355616816,
+    "debtor": 0.08683666436940041,
+    "tuition_up_to_date": 0.9207443142660234,
+    "scholarship": 0.0,
+    "displaced": 1.0,
+    "parent_higher_ed": 0.22674017918676775
+   },
+   "medoid": {
+    "admission_grade": 128.6,
+    "prev_qual_grade": 130.0,
+    "cu1_enrolled": 6.0,
+    "cu1_credited": 0.0,
+    "cu1_approval_rate": 0.8333333333333334,
+    "cu1_grade": 12.0,
+    "cu1_evals_per_unit": 1.3333333333333333,
+    "cu1_without_eval": 0.0,
+    "debtor": 0.0,
+    "tuition_up_to_date": 1.0,
+    "scholarship": 0.0,
+    "displaced": 1.0,
+    "parent_higher_ed": 0.0
+   }
+  },
+  {
+   "id": 3,
+   "n": 915,
+   "pct": 20.682640144665463,
+   "medoid_row": 3177,
+   "mean": {
+    "admission_grade": 128.4120218579235,
+    "prev_qual_grade": 134.70666666666668,
+    "cu1_enrolled": 6.3180327868852455,
+    "cu1_credited": 0.3901639344262295,
+    "cu1_approval_rate": 0.8791826966096389,
+    "cu1_grade": 12.366171641882097,
+    "cu1_evals_per_unit": 1.1670395637970372,
+    "cu1_without_eval": 0.04918032786885246,
+    "debtor": 0.07103825136612021,
+    "tuition_up_to_date": 0.9628415300546448,
+    "scholarship": 1.0,
+    "displaced": 0.7344262295081967,
+    "parent_higher_ed": 0.07431693989071038
+   },
+   "medoid": {
+    "admission_grade": 128.1,
+    "prev_qual_grade": 133.0,
+    "cu1_enrolled": 6.0,
+    "cu1_credited": 0.0,
+    "cu1_approval_rate": 1.0,
+    "cu1_grade": 13.0,
+    "cu1_evals_per_unit": 1.0,
+    "cu1_without_eval": 0.0,
+    "debtor": 0.0,
+    "tuition_up_to_date": 1.0,
+    "scholarship": 1.0,
+    "displaced": 1.0,
+    "parent_higher_ed": 0.0
+   }
+  }
+ ],
+ "overall_mean": {
+  "admission_grade": 126.97811934900544,
+  "prev_qual_grade": 132.6133137432188,
+  "cu1_enrolled": 6.2705696202531644,
+  "cu1_credited": 0.7099909584086799,
+  "cu1_approval_rate": 0.6978849610659205,
+  "cu1_grade": 10.640821575154185,
+  "cu1_evals_per_unit": 1.2903396594519791,
+  "cu1_without_eval": 0.13765822784810128,
+  "debtor": 0.11369801084990959,
+  "tuition_up_to_date": 0.8806509945750453,
+  "scholarship": 0.24841772151898733,
+  "displaced": 0.548372513562387,
+  "parent_higher_ed": 0.18264014466546113
+ },
+ "feature_tests": [
+  {
+   "var": "admission_grade",
+   "test": "Kruskal-Wallis",
+   "stat": 17.9805,
+   "p": 0.0004,
+   "effect": 0.0034,
+   "effect_name": "ε²"
+  },
+  {
+   "var": "prev_qual_grade",
+   "test": "Kruskal-Wallis",
+   "stat": 33.1262,
+   "p": 0.0,
+   "effect": 0.0068,
+   "effect_name": "ε²"
+  },
+  {
+   "var": "cu1_enrolled",
+   "test": "Kruskal-Wallis",
+   "stat": 434.4614,
+   "p": 0.0,
+   "effect": 0.0976,
+   "effect_name": "ε²"
+  },
+  {
+   "var": "cu1_credited",
+   "test": "Kruskal-Wallis",
+   "stat": 249.5479,
+   "p": 0.0,
+   "effect": 0.0558,
+   "effect_name": "ε²"
+  },
+  {
+   "var": "cu1_approval_rate",
+   "test": "Kruskal-Wallis",
+   "stat": 1920.1984,
+   "p": 0.0,
+   "effect": 0.4338,
+   "effect_name": "ε²"
+  },
+  {
+   "var": "cu1_grade",
+   "test": "Kruskal-Wallis",
+   "stat": 1724.3684,
+   "p": 0.0,
+   "effect": 0.3894,
+   "effect_name": "ε²"
+  },
+  {
+   "var": "cu1_evals_per_unit",
+   "test": "Kruskal-Wallis",
+   "stat": 747.1363,
+   "p": 0.0,
+   "effect": 0.1684,
+   "effect_name": "ε²"
+  },
+  {
+   "var": "cu1_without_eval",
+   "test": "Kruskal-Wallis",
+   "stat": 23.2489,
+   "p": 0.0,
+   "effect": 0.0046,
+   "effect_name": "ε²"
+  },
+  {
+   "var": "debtor",
+   "test": "Chi-square",
+   "stat": 62.4507,
+   "p": 0.0,
+   "effect": 0.1188,
+   "effect_name": "Cramér's V"
+  },
+  {
+   "var": "tuition_up_to_date",
+   "test": "Chi-square",
+   "stat": 300.5464,
+   "p": 0.0,
+   "effect": 0.2606,
+   "effect_name": "Cramér's V"
+  },
+  {
+   "var": "scholarship",
+   "test": "Chi-square",
+   "stat": 3540.4765,
+   "p": 0.0,
+   "effect": 0.8946,
+   "effect_name": "Cramér's V"
+  },
+  {
+   "var": "displaced",
+   "test": "Chi-square",
+   "stat": 3029.9505,
+   "p": 0.0,
+   "effect": 0.8276,
+   "effect_name": "Cramér's V"
+  },
+  {
+   "var": "parent_higher_ed",
+   "test": "Chi-square",
+   "stat": 96.1451,
+   "p": 0.0,
+   "effect": 0.1474,
+   "effect_name": "Cramér's V"
+  }
+ ],
+ "chi2": {
+  "chi2": 1184.503186247236,
+  "p": 1.0810611803340918e-252,
+  "dof": 6,
+  "cramers_V": 0.3658858040319929,
+  "min_expected": 120.96654611211574,
+  "observed": [
+   [
+    554,
+    67,
+    53
+   ],
+   [
+    405,
+    318,
+    661
+   ],
+   [
+    361,
+    325,
+    765
+   ],
+   [
+    101,
+    84,
+    730
+   ]
+  ],
+  "expected": [
+   [
+    216.5,
+    121.0,
+    336.5
+   ],
+   [
+    444.5,
+    248.4,
+    691.1
+   ],
+   [
+    466.1,
+    260.4,
+    724.5
+   ],
+   [
+    293.9,
+    164.2,
+    456.9
+   ]
+  ],
+  "std_resid": [
+   [
+    22.94,
+    -4.91,
+    -15.46
+   ],
+   [
+    -1.88,
+    4.42,
+    -1.14
+   ],
+   [
+    -4.87,
+    4.0,
+    1.5
+   ],
+   [
+    -11.25,
+    -6.26,
+    12.78
+   ]
+  ],
+  "adj_resid": [
+   [
+    30.24,
+    -5.88,
+    -23.73
+   ],
+   [
+    -2.75,
+    5.88,
+    -1.95
+   ],
+   [
+    -7.21,
+    5.39,
+    2.59
+   ],
+   [
+    -15.33,
+    -7.76,
+    20.28
+   ]
+  ],
+  "row_pct": [
+   [
+    82.2,
+    9.9,
+    7.9
+   ],
+   [
+    29.3,
+    23.0,
+    47.8
+   ],
+   [
+    24.9,
+    22.4,
+    52.7
+   ],
+   [
+    11.0,
+    9.2,
+    79.8
+   ]
+  ],
+  "dropout": [
+   {
+    "cluster": 0,
+    "n": 674,
+    "dropout": 554,
+    "rate": 0.8219584569732937,
+    "ci": [
+     0.7912770321726635,
+     0.848990546565496
+    ],
+    "risk_ratio": 2.559003669000599
+   },
+   {
+    "cluster": 1,
+    "n": 1384,
+    "dropout": 405,
+    "rate": 0.29263005780346824,
+    "ci": [
+     0.2692602304079963,
+     0.3171479014710308
+    ],
+    "risk_ratio": 0.9110453031122755
+   },
+   {
+    "cluster": 2,
+    "n": 1451,
+    "dropout": 361,
+    "rate": 0.24879393521709167,
+    "ci": [
+     0.22723229117950933,
+     0.2716822298240144
+    ],
+    "risk_ratio": 0.7745702810699603
+   },
+   {
+    "cluster": 3,
+    "n": 915,
+    "dropout": 101,
+    "rate": 0.11038251366120219,
+    "ci": [
+     0.09168385420220802,
+     0.132339089469476
+    ],
+    "risk_ratio": 0.34365393415704326
+   }
+  ],
+  "base_dropout": 0.3212025316455696,
+  "perm_max": 24.29543531022076,
+  "perm_p": 0.0004997501249375312
+ },
+ "sem2_approval": [
+  0.021373816588950118,
+  0.7367102778261823,
+  0.7630995870658172,
+  0.8526176314380164
+ ],
+ "age_mean": [
+  26.19584569732938,
+  26.44508670520231,
+  20.902825637491386,
+  20.042622950819673
+ ],
+ "age_median": [
+  23.0,
+  23.0,
+  19.0,
+  19.0
+ ],
+ "male_pct": [
+  55.34124629080118,
+  40.67919075144509,
+  30.806340454858717,
+  18.907103825136613
+ ],
+ "evening_pct": [
+  14.391691394658753,
+  21.242774566473987,
+  4.066161268090972,
+  3.606557377049181
+ ],
+ "posthoc": [
+  {
+   "var": "Gender",
+   "chi2": 256.9477,
+   "dof": 3,
+   "p": 0.0,
+   "V": 0.241
+  },
+  {
+   "var": "Age group",
+   "chi2": 772.0376,
+   "dof": 6,
+   "p": 0.0,
+   "V": 0.2954
+  },
+  {
+   "var": "International",
+   "chi2": 3.3157,
+   "dof": 3,
+   "p": 0.3455,
+   "V": 0.0274
+  },
+  {
+   "var": "Daytime/evening",
+   "chi2": 280.3926,
+   "dof": 3,
+   "p": 0.0,
+   "V": 0.2518
+  }
+ ],
+ "example": {
+  "raw": {
+   "Admission grade": 118.0,
+   "Previous qualification (grade)": 122.0,
+   "Curricular units 1st sem (enrolled)": 6,
+   "Curricular units 1st sem (approved)": 2,
+   "Curricular units 1st sem (evaluations)": 9,
+   "Curricular units 1st sem (grade)": 10.5,
+   "Curricular units 1st sem (without evaluations)": 0,
+   "Curricular units 1st sem (credited)": 0,
+   "Debtor": 1,
+   "Tuition fees up to date": 0,
+   "Scholarship holder": 0,
+   "Displaced": 1,
+   "Mother's qualification": 1,
+   "Father's qualification": 19
+  },
+  "features": {
+   "admission_grade": 118.0,
+   "prev_qual_grade": 122.0,
+   "cu1_enrolled": 6,
+   "cu1_credited": 0,
+   "cu1_approval_rate": 0.3333333333333333,
+   "cu1_grade": 10.5,
+   "cu1_evals_per_unit": 1.5,
+   "cu1_without_eval": 0,
+   "debtor": 1,
+   "tuition_up_to_date": 0,
+   "scholarship": 0,
+   "displaced": 1,
+   "parent_higher_ed": 0
+  },
+  "distances": [
+   0.3489171862602234,
+   0.2966005206108093,
+   0.22491002082824707,
+   0.3313485085964203
+  ],
+  "assigned": 2,
+  "contrib": [
+   {
+    "admission_grade": 0.011567206130452602,
+    "prev_qual_grade": 0.012197809559958321,
+    "cu1_enrolled": 0.004524887046393226,
+    "cu1_credited": 0.0,
+    "cu1_approval_rate": 0.025641027837991714,
+    "cu1_grade": 0.05048077180981636,
+    "cu1_evals_per_unit": 0.013736264247979437,
+    "cu1_without_eval": 0.0,
+    "debtor": 0.07692307692307693,
+    "tuition_up_to_date": 0.07692307692307693,
+    "scholarship": 0.0,
+    "displaced": 0.07692307692307693,
+    "parent_higher_ed": 0.0
+   },
+   {
+    "admission_grade": 0.003628925164978805,
+    "prev_qual_grade": 0.010989011185509817,
+    "cu1_enrolled": 0.0,
+    "cu1_credited": 0.0,
+    "cu1_approval_rate": 0.038461536169052124,
+    "cu1_grade": 0.008173076435923576,
+    "cu1_evals_per_unit": 0.004578753640609129,
+    "cu1_without_eval": 0.0,
+    "debtor": 0.07692307692307693,
+    "tuition_up_to_date": 0.07692307692307693,
+    "scholarship": 0.0,
+    "displaced": 0.07692307692307693,
+    "parent_higher_ed": 0.0
+   },
+   {
+    "admission_grade": 0.012020832705189508,
+    "prev_qual_grade": 0.008791209118706839,
+    "cu1_enrolled": 0.0,
+    "cu1_credited": 0.0,
+    "cu1_approval_rate": 0.038461536169052124,
+    "cu1_grade": 0.007211538963019848,
+    "cu1_evals_per_unit": 0.004578753640609129,
+    "cu1_without_eval": 0.0,
+    "debtor": 0.07692307692307693,
+    "tuition_up_to_date": 0.07692307692307693,
+    "scholarship": 0.0,
+    "displaced": 0.0,
+    "parent_higher_ed": 0.0
+   },
+   {
+    "admission_grade": 0.011453813106971439,
+    "prev_qual_grade": 0.012087912218911307,
+    "cu1_enrolled": 0.0,
+    "cu1_credited": 0.0,
+    "cu1_approval_rate": 0.05128205195069313,
+    "cu1_grade": 0.012019230984151363,
+    "cu1_evals_per_unit": 0.013736264247979437,
+    "cu1_without_eval": 0.0,
+    "debtor": 0.07692307692307693,
+    "tuition_up_to_date": 0.07692307692307693,
+    "scholarship": 0.07692307692307693,
+    "displaced": 0.0,
+    "parent_higher_ed": 0.0
+   }
+  ]
+ }
+}

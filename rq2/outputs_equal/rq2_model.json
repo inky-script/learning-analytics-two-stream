@@ -1,0 +1,124 @@
+{
+  "algorithm": "K-Medoids on Gower distance",
+  "k": 4,
+  "numeric": [
+    "admission_grade",
+    "prev_qual_grade",
+    "cu1_enrolled",
+    "cu1_credited",
+    "cu1_approval_rate",
+    "cu1_grade",
+    "cu1_evals_per_unit",
+    "cu1_without_eval"
+  ],
+  "binary": [
+    "debtor",
+    "tuition_up_to_date",
+    "scholarship",
+    "displaced",
+    "parent_higher_ed"
+  ],
+  "clip_low": {
+    "admission_grade": 99.0,
+    "prev_qual_grade": 100.0,
+    "cu1_enrolled": 0.0,
+    "cu1_credited": 0.0,
+    "cu1_approval_rate": 0.0,
+    "cu1_grade": 0.0,
+    "cu1_evals_per_unit": 0.0,
+    "cu1_without_eval": 0.0
+  },
+  "clip_high": {
+    "admission_grade": 166.83099999999988,
+    "prev_qual_grade": 170.0,
+    "cu1_enrolled": 17.0,
+    "cu1_credited": 13.0,
+    "cu1_approval_rate": 1.0,
+    "cu1_grade": 16.0,
+    "cu1_evals_per_unit": 2.8,
+    "cu1_without_eval": 3.0
+  },
+  "medoid_rows": [
+    409,
+    1990,
+    1373,
+    3177
+  ],
+  "medoids": [
+    {
+      "admission_grade": 128.2,
+      "prev_qual_grade": 133.1,
+      "cu1_enrolled": 5,
+      "cu1_credited": 0,
+      "cu1_approval_rate": 0.0,
+      "cu1_grade": 0.0,
+      "cu1_evals_per_unit": 1.0,
+      "cu1_without_eval": 0,
+      "debtor": 0,
+      "tuition_up_to_date": 1,
+      "scholarship": 0,
+      "displaced": 0,
+      "parent_higher_ed": 0
+    },
+    {
+      "admission_grade": 121.2,
+      "prev_qual_grade": 132.0,
+      "cu1_enrolled": 6,
+      "cu1_credited": 0,
+      "cu1_approval_rate": 0.8333333333333334,
+      "cu1_grade": 12.2,
+      "cu1_evals_per_unit": 1.3333333333333333,
+      "cu1_without_eval": 0,
+      "debtor": 0,
+      "tuition_up_to_date": 1,
+      "scholarship": 0,
+      "displaced": 0,
+      "parent_higher_ed": 0
+    },
+    {
+      "admission_grade": 128.6,
+      "prev_qual_grade": 130.0,
+      "cu1_enrolled": 6,
+      "cu1_credited": 0,
+      "cu1_approval_rate": 0.8333333333333334,
+      "cu1_grade": 12.0,
+      "cu1_evals_per_unit": 1.3333333333333333,
+      "cu1_without_eval": 0,
+      "debtor": 0,
+      "tuition_up_to_date": 1,
+      "scholarship": 0,
+      "displaced": 1,
+      "parent_higher_ed": 0
+    },
+    {
+      "admission_grade": 128.1,
+      "prev_qual_grade": 133.0,
+      "cu1_enrolled": 6,
+      "cu1_credited": 0,
+      "cu1_approval_rate": 1.0,
+      "cu1_grade": 13.0,
+      "cu1_evals_per_unit": 1.0,
+      "cu1_without_eval": 0,
+      "debtor": 0,
+      "tuition_up_to_date": 1,
+      "scholarship": 1,
+      "displaced": 1,
+      "parent_higher_ed": 0
+    }
+  ],
+  "higher_ed_codes": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "assignment": "cluster = argmin Gower(x, medoid)",
+  "seed": 42
+}
