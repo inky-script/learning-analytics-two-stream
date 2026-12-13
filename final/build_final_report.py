@@ -84,14 +84,36 @@ D.p("Bỏ học và trượt học phần là vấn đề tốn kém đối vớ
     f"**{pct(Q2['base_rate'] * 100)} số lượt đăng ký** còn theo học sau 5 tuần đầu vẫn kết thúc bằng rút khóa hoặc trượt. Cảnh báo càng sớm thì cơ hội can thiệp càng lớn, "
     "nhưng cảnh báo chỉ có giá trị khi trả lời được hai câu hỏi: **ai cần hỗ trợ gấp** và **nên hỗ trợ bằng cách nào**. Đề tài đề xuất một kiến trúc hai luồng để trả lời đồng thời hai câu hỏi đó.")
 D.h2("2. Tổng quan tình hình nghiên cứu")
-D.p("*Nghiên cứu ngoài nước.* Hướng phân cụm hành vi người học được phát triển mạnh từ các nghiên cứu MOOC. Kizilcec, Piech và Schneider (2013) nhận diện các nhóm người học theo quỹ đạo tham gia "
+D.h3("2.1. Tình hình nghiên cứu ngoài nước")
+D.p("Hướng phân cụm hành vi người học được phát triển mạnh từ các nghiên cứu MOOC. Kizilcec, Piech và Schneider (2013) nhận diện các nhóm người học theo quỹ đạo tham gia "
     "(hoàn thành, kiểm tra thử, rút lui, lấy mẫu). Hướng cảnh báo sớm có các hệ thống tiêu biểu như Course Signals tại Purdue (Arnold & Pistilli, 2012). "
     "Bộ dữ liệu OULAD (Kuzilek, Hlosta & Zdrahal, 2017) trở thành chuẩn tham chiếu cho bài toán dự báo rủi ro sớm; Hlosta, Zdrahal và Zendulka (2017) đề xuất nhận diện sinh viên rủi ro ngay trong "
     "lượt học hiện tại. Về dự báo bỏ học dựa trên dữ liệu học vụ, Realinho và cộng sự (2022) công bố bộ dữ liệu UCI 697 của một trường đại học Bồ Đào Nha.")
-D.p("*Khoảng trống nghiên cứu.* Phần lớn nghiên cứu xử lý **hoặc** hành vi **hoặc** rủi ro. Việc kết hợp hai góc nhìn thường được thực hiện bằng cách gộp mọi biến vào một mô hình dự báo, "
+D.p("Tuy vậy, phần lớn nghiên cứu xử lý **hoặc** hành vi **hoặc** rủi ro. Việc kết hợp hai góc nhìn thường được thực hiện bằng cách gộp mọi biến vào một mô hình dự báo, "
     "nên mất khả năng giải thích. Ngoài ra, nhiều nghiên cứu dùng K-Means mà không kiểm tra cụm thu được là nhóm tự nhiên hay chỉ là cách cắt một phổ liên tục. "
     "Gašević, Dawson và Siemens (2015) cảnh báo rằng LA phải gắn với lý thuyết học tập mới tạo ra hành động sư phạm có ý nghĩa.")
-D.p("*Nghiên cứu trong nước.* [Nhóm bổ sung các nghiên cứu Learning Analytics / EDM tại Việt Nam mà GVHD gợi ý.]", italic=False)
+D.h3("2.2. Tình hình nghiên cứu trong nước")
+D.p("Tại Việt Nam, khai phá dữ liệu giáo dục chủ yếu được ứng dụng để **dự báo kết quả học tập và nguy cơ thôi học từ điểm số và thông tin học vụ**. "
+    "Nguyễn Thị Uyên và Nguyễn Minh Tâm (2019) dùng điểm thi đầu vào và điểm ba học kỳ đầu của hơn 555 sinh viên ngành Công nghệ thông tin, Trường Đại học Vinh, "
+    "với hồi quy logistic và Naive Bayes để dự đoán khả năng bị buộc ngừng học, phục vụ cảnh báo sớm. Mai Thu Giang (2020) chọn lọc thuộc tính và xây dựng cây quyết định trên WEKA "
+    "để dự báo kết quả cuối khóa tại Trường Đại học Kinh tế, Đại học Huế; thuật toán J48 cho kết quả phù hợp nhất với các thuộc tính giới tính, số tín chỉ tích lũy chuyên ngành và điểm trung bình học kỳ. "
+    "Lưu Hoài Sang và cộng sự (2020) áp dụng mạng nơ-ron đa tầng trên dữ liệu hệ thống quản lý sinh viên và cho kết quả dự báo khá chính xác. "
+    "Nguyễn Thị Thu Thủy và Nguyễn Thị Liệu (2023) dùng cây quyết định để xác định các yếu tố chính và dự báo thành tích của sinh viên năm thứ nhất. "
+    "Đặng Ngọc Hùng và cộng sự (2024) khai phá dữ liệu người học tại Trường Đại học Công nghiệp Hà Nội: mô hình dùng thông tin nhân khẩu học và kết quả 4 học kỳ dự báo tốt nghiệp đúng hạn "
+    "với tỷ lệ 88% và xếp loại tốt nghiệp 89%; khi dùng kết quả 6 học kỳ, các tỷ lệ tăng lên 90% và 95%.")
+D.p("Số nghiên cứu khai thác **dữ liệu hành vi trên LMS** còn ít. Thái Chương và cộng sự (2024) dùng luật kết hợp trên dữ liệu học tập trực tuyến thực tế và cho thấy hoạt động Thông báo "
+    "và Hội thảo trực tuyến tác động mạnh đến việc nộp bài, trong khi bài giảng văn bản, thảo luận và bài tập tự đánh giá có thể không tác động mạnh. "
+    "Phạm Đức Thọ (2022) là nghiên cứu gần nhất với đề tài: phân tích cụm tương tác với học liệu trực tuyến của sinh viên trong một học phần tại Trường Đại học Hùng Vương "
+    "và xác định ba cụm gồm sinh viên ít gắn kết, gắn kết vừa phải và gắn kết cao, khác nhau về thời gian tương tác với từng loại tài nguyên. "
+    "Ở hướng ứng dụng, Nguyễn Thị Loan (2025) thí điểm mô hình kết hợp phân tích học tập và trí tuệ nhân tạo tại Trường Đại học Đồng Nai, nhận diện sinh viên có nguy cơ "
+    "với độ chính xác 86% ngay trong sáu tuần đầu học kỳ; nhóm sinh viên được can thiệp có mức gắn kết và kết quả học tập tốt hơn nhóm đối chứng.")
+D.h3("2.3. Khoảng trống nghiên cứu")
+D.p("Từ tổng quan trên, có thể rút ra ba khoảng trống. **Thứ nhất**, các nghiên cứu trong nước chủ yếu dự báo kết quả từ điểm số và thông tin nhân khẩu học bằng cây quyết định, "
+    "hồi quy logistic hoặc mạng nơ-ron; dữ liệu hành vi trên LMS ít được khai thác, và mới có một nghiên cứu phân cụm hành vi (Phạm Đức Thọ, 2022) với ba mức gắn kết. "
+    "**Thứ hai**, cả trong và ngoài nước, hành vi và rủi ro thường được xét riêng lẻ hoặc gộp vào một mô hình hộp đen, nên chưa trả lời được câu hỏi *nên hỗ trợ sinh viên bằng cách nào*. "
+    "**Thứ ba**, kết quả phân cụm hiếm khi được kiểm tra xem có phải nhóm tự nhiên hay không. "
+    "Đề tài này hướng tới lấp các khoảng trống đó: kết hợp cụm hành vi với hồ sơ rủi ro trên cùng một quần thể sinh viên, kiểm tra tính hợp lý của cụm bằng mô hình null, "
+    "và chuyển kết quả thành luật can thiệp IF–THEN được kiểm chứng bằng tỷ lệ rủi ro thực tế.")
 D.h2("3. Mục tiêu nghiên cứu")
 D.b("**Mục tiêu tổng quát:** xây dựng và kiểm chứng một kiến trúc Learning Analytics hai luồng, chuyển hóa dữ liệu LMS và dữ liệu học vụ thành lộ trình can thiệp cá nhân hóa trên Dashboard.")
 D.b("**Mục tiêu cụ thể:** (i) nhận diện Behavior Personas từ dữ liệu tương tác, loại trừ biến nhân khẩu học; (ii) xác định Risk Profiles từ dữ liệu học thuật – kinh tế xã hội giai đoạn đầu và đánh giá mức liên hệ với kết cục; "
@@ -449,6 +471,17 @@ D.page_break()
 
 # ====================================================================== TAI LIEU THAM KHAO
 D.h1("TÀI LIỆU THAM KHẢO", chapter=False)
+D.p("**Tài liệu tiếng Việt**", indent=False)
+D.refs([
+    "Đặng Ngọc Hùng, Hoàng Anh, Mai Văn Thanh, Vũ Quý Trung, & Bùi Thanh Huyền (2024). Khai phá dữ liệu người học hỗ trợ công tác quản lí đào tạo và tư vấn: Nghiên cứu tại Trường Đại học Công nghiệp Hà Nội. *Tạp chí Giáo dục, 24*(16), 53–58.",
+    "Lưu Hoài Sang, Nguyễn Thanh Hải, Trần Thanh Điện, & Nguyễn Thái Nghe (2020). Dự báo kết quả học tập bằng kỹ thuật học sâu với mạng nơ-ron đa tầng. *Tạp chí Khoa học Đại học Cần Thơ, 56*(3), 20–28. https://doi.org/10.22144/ctu.jvn.2020.049",
+    "Mai Thu Giang (2020). Khai phá cơ sở dữ liệu trong hệ thống quản lý đào tạo của Trường Đại học Kinh tế, Đại học Huế. *Tạp chí Khoa học Đại học Huế: Kinh tế và Phát triển, 129*(5B). https://doi.org/10.26459/hueunijed.v129i5B.5743",
+    "Nguyễn Thị Loan (2025). Ứng dụng phân tích học tập và trí tuệ nhân tạo để hỗ trợ sinh viên có nguy cơ gặp rủi ro: Mô hình thí điểm tại Trường Đại học Đồng Nai. *Tạp chí Khoa học Trường Đại học Mở Hà Nội*, Số đặc biệt 7A (10/2025).",
+    "Nguyễn Thị Thu Thủy, & Nguyễn Thị Liệu (2023). Ứng dụng khai phá dữ liệu trong giáo dục: Nghiên cứu trường hợp về dự báo kết quả học tập của sinh viên đại học năm thứ nhất. *Tạp chí Khoa học và Công nghệ Đại học Công nghệ Đồng Nai*, Số 02-2023.",
+    "Nguyễn Thị Uyên, & Nguyễn Minh Tâm (2019). Dự đoán kết quả học tập của sinh viên bằng kỹ thuật khai phá dữ liệu. *Tạp chí Khoa học Trường Đại học Vinh, 48*(3A), 68–73.",
+    "Phạm Đức Thọ (2022). Exploring the behavior patterns of students accessing online learning material using cluster analysis. *Tạp chí Khoa học và Công nghệ – Trường Đại học Hùng Vương, 28*(3), 58–68.",
+    "Thái Chương, Trương Hải Bằng, Nguyễn Thị Uyên, Nguyễn Công Thành, & Trần Xuân Sang (2024). Đánh giá mức độ tác động của các hoạt động học đến việc nộp bài tập trên hệ thống quản lý học tập trực tuyến LMS. *Tạp chí Khoa học Trường Đại học Vinh, 53*(3C), 60–71. https://doi.org/10.56824/vujs.2024c069c"])
+D.p("**Tài liệu tiếng Anh**", indent=False)
 D.refs(sorted([
     "Agresti, A. (2013). *Categorical data analysis* (3rd ed.). Wiley.",
     "Amrieh, E. A., Hamtini, T., & Aljarah, I. (2016). Mining educational data to predict student's academic performance using ensemble methods. *International Journal of Database Theory and Application, 9*(8), 119–136.",
