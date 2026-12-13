@@ -19,7 +19,7 @@ Demo Streamlit cho đề tài *Phân tích hành vi học tập trên hệ thố
 ## Các trang của Dashboard
 
 1. **Tổng quan** – ma trận Persona × Hồ sơ rủi ro, kết cục học tập, thẻ cảnh báo; lọc theo học phần hoặc lớp học phần; so sánh 19 lớp.
-2. **Phân tích cá nhân** – nhập dữ liệu 5 tuần đầu của một sinh viên (hoặc chọn hồ sơ mẫu) → persona, hồ sơ rủi ro, mức ưu tiên, luật IF-THEN, hành động cho sinh viên / giảng viên / cố vấn, **kịch bản cải thiện** và **phiếu tư vấn** tải về được.
+2. **Phân tích cá nhân** – nhập dữ liệu 5 tuần đầu của một sinh viên (hoặc chọn hồ sơ mẫu) → persona, hồ sơ rủi ro, mức ưu tiên, luật IF-THEN, **lộ trình học tập 4 tuần** (tuần 6–9: mục tiêu nhịp học tăng dần tới trung vị lớp, nhiệm vụ theo persona – hồ sơ rủi ro – phong cách học, điểm kiểm tra và quy tắc leo thang), hành động cho sinh viên / giảng viên / cố vấn, **kịch bản cải thiện** và **phiếu tư vấn** tải về được.
 3. **Danh sách cảnh báo cả lớp** – phân loại hàng loạt từ tệp CSV (có tệp mẫu) hoặc lớp mẫu thật BBB 2014J (150 sinh viên OULAD, mã đã ẩn); lọc theo mức ưu tiên, tải danh sách; đối chiếu với kết cục thực tế.
 4. **Thư viện luật** – toàn bộ 15 luật can thiệp kèm tỷ lệ rủi ro quan sát và các luật điều chỉnh.
 5. **Phương pháp và độ tin cậy** – chọn k, kiểm tra mô hình null, AUC, kiểm định, kiểm toán công bằng, hạn chế.

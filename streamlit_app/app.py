@@ -929,6 +929,147 @@ def what_if(behavior, rv, cls, base_res):
     return pd.DataFrame(rows)
 
 
+# ---------- Lộ trình 4 tuần (tuần 6–9 của học phần, ngay sau mốc cảnh báo ngày 35)
+# Chủ đề và nhiệm vụ theo persona (luồng hành vi quyết định HÌNH THỨC hỗ trợ)
+ROADMAP_PERSONA = [
+    [("Kết nối lại", ["Gặp cố vấn học tập 15 phút (trực tiếp hoặc trực tuyến) để tìm lý do vắng mặt và đặt một mục tiêu nhỏ.",
+                      "Học 3 buổi ngắn 20 phút; mỗi buổi xem lại một bài giảng của tuần 1–5."]),
+     ("Lấy lại nhịp", ["Đặt lịch học cố định cùng giờ trong ngày; bật nhắc nhở trên điện thoại.",
+                       "Hoàn thành học liệu của tuần hiện tại trước khi quay lại phần còn thiếu."]),
+     ("Bắt kịp nội dung", ["Tham gia một nhóm học hoặc buổi hỏi đáp của lớp.", "Làm một bài tự kiểm tra ngắn sau mỗi chủ đề để biết mình hổng ở đâu."]),
+     ("Củng cố và đánh giá lại", ["Tự đánh giá tiến độ so với mục tiêu tuần 1.", "Cố vấn chạy lại phân loại trên Dashboard với dữ liệu mới."])],
+    [("Lập lịch học cố định", ["Chia việc học thành 4–5 buổi trong tuần thay vì dồn một lúc.", "Ghi hạn nộp của 4 tuần tới vào lịch, đặt nhắc trước 3 ngày."]),
+     ("Giữ nhịp đều", ["Không để quá 2 ngày liên tiếp không vào LMS.", "Mỗi buổi kết thúc bằng 3 câu tóm tắt điều đã học."]),
+     ("Học chủ động", ["Đăng ít nhất một câu hỏi hoặc câu trả lời trên diễn đàn.", "Làm quiz của chủ đề ngay sau khi học xong nội dung."]),
+     ("Tự đánh giá", ["So số ngày hoạt động thực tế với mục tiêu; điều chỉnh lịch cho phần còn lại của học phần.",
+                      "Giảng viên rà soát; nếu không cải thiện thì chuyển cố vấn."])],
+    [("Mở rộng", ["Đọc thêm một học liệu nâng cao cho mỗi chủ đề.", "Duy trì nhịp học hiện tại."]),
+     ("Đào sâu", ["Trả lời câu hỏi của bạn khác trên diễn đàn, có dẫn học liệu.", "Tự đặt câu hỏi vận dụng cho chủ đề đang học."]),
+     ("Hỗ trợ bạn học", ["Nhận vai trò peer-mentor cho một nhóm nhỏ (nếu đồng ý).", "Chia sẻ ghi chú hoặc sơ đồ tóm tắt với lớp."]),
+     ("Tổng kết", ["Tự đánh giá mục tiêu học phần; đề xuất chủ đề tìm hiểu thêm.", "Tiếp tục theo dõi định kỳ trên Dashboard."])],
+]
+# Bổ sung theo hồ sơ rủi ro (luồng rủi ro quyết định MỨC KHẨN và các việc bắt buộc)
+ROADMAP_RISK = [
+    {0: "Hoàn thành bài đánh giá còn thiếu (xin gia hạn có điều kiện nếu cần); xem bài mẫu và tiêu chí chấm.",
+     1: "Nộp bài đánh giá tiếp theo sớm ít nhất 2 ngày so với hạn.", 2: "Tham gia một buổi hỗ trợ kỹ năng làm bài."},
+    {0: "Cùng giảng viên xác định phần kiến thức đã trượt ở lần học trước.", 1: "Gặp mentor đã qua học phần.",
+     2: "Ôn lại chủ đề yếu bằng bài tập có lời giải."},
+    {},
+    {0: "Liên hệ phòng công tác sinh viên về quỹ hỗ trợ, mượn thiết bị và lịch học linh hoạt.",
+     2: "Cố vấn hỏi lại tình hình hoàn cảnh và mức độ phù hợp của lịch học."},
+    {},
+]
+
+
+def roadmap(behavior, rv, cls, res):
+    """Lộ trình 4 tuần: mục tiêu số ngày hoạt động và số click mỗi tuần tăng dần từ nhịp hiện tại tới trung vị lớp,
+    nhiệm vụ theo persona + hồ sơ rủi ro + phong cách học, điểm kiểm tra và quy tắc leo thang."""
+    med = dict(zip(BF, PARAMS["class_stats"][cls]["median_raw"]))
+    pi, ri = res["persona"]["index"], res["risk"]["index"]
+    grp = ("content", "forum", "quiz", "homepage")
+    cur_d, med_d = behavior["active_days"] / 5, med["active_days"] / 5          # dữ liệu gốc là 5 tuần (ngày 0–35)
+    cur_c, med_c = sum(behavior[g] for g in grp) / 5, sum(med[g] for g in grp) / 5
+    goal_d, goal_c = max(cur_d, med_d), max(cur_c, med_c)
+    weeks = []
+    for w in range(4):
+        frac = (w + 1) / 4
+        theme, tasks = ROADMAP_PERSONA[pi][w]
+        tasks = list(tasks)
+        if pi == 2 and res["level"] <= 2:   # chăm nhưng đang rủi ro cao: ưu tiên xử lý rủi ro, chưa giao vai trò hỗ trợ bạn khác
+            theme = ["Xử lý bài còn thiếu", "Giữ nhịp nộp bài", "Vững vàng", "Tổng kết"][w]
+            tasks = [t for t in tasks if not any(k in t for k in ("peer-mentor", "Chia sẻ ghi chú", "nâng cao"))]
+            if w == 2:
+                tasks.append("Lập kế hoạch cho các bài đánh giá còn lại của học phần.")
+        if w in ROADMAP_RISK[ri]:
+            tasks.insert(0, ROADMAP_RISK[ri][w])
+        if w == 2 and res["style"] is not None:
+            tasks.append(STYLE_ACTIONS[res["style"]])
+        days = min(7, math.ceil(cur_d + (goal_d - cur_d) * frac))
+        clicks = int(round(cur_c + (goal_c - cur_c) * frac, -1))
+        if w == 1:
+            check = (f"Cuối tuần 7: nếu chưa đạt {days} ngày hoạt động/tuần" + (" hoặc chưa nộp bài còn thiếu" if ri == 0 else "")
+                     + (" → nâng lên thẻ ĐỎ, cố vấn gọi điện trong 48 giờ." if res["level"] > 1 else " → cố vấn gọi lại và cùng sinh viên điều chỉnh mục tiêu."))
+        elif w == 3:
+            check = "Cuối tuần 9: chạy lại phân loại trên Dashboard; nếu vẫn ở mức Khẩn cấp hoặc Cao thì chuyển hồ sơ cho phòng công tác sinh viên."
+        else:
+            check = {1: "Cố vấn liên hệ trong 48 giờ.", 2: "Giảng viên hoặc cố vấn nhắn tin trong 7 ngày.",
+                     3: "Giảng viên xem nhanh số ngày hoạt động.", 4: "Không cần kiểm tra riêng."}[res["level"]] if w == 0 else "Sinh viên tự kiểm tra trên LMS."
+        weeks.append({"week": 6 + w, "theme": theme, "days": days, "clicks": clicks, "tasks": tasks, "check": check})
+    # Nếu hoàn thành lộ trình: hành vi đạt trung vị lớp, nộp đủ bài -> rơi vào ô nào
+    b_goal = {f: max(behavior[f], med[f]) for f in BF}
+    r_goal = dict(rv, early_submit_rate=1.0, early_score=max(rv["early_score"], 65.0)) if rv["early_submit_rate"] < 1 else rv
+    after = classify(b_goal, r_goal, cls)
+    return {"weeks": weeks, "cur_d": cur_d, "med_d": med_d, "cur_c": cur_c, "med_c": med_c, "after": after}
+
+
+ICON = [("gia hạn", "📝"), ("bài đánh giá", "📝"), ("nộp", "📝"), ("cố vấn", "🤝"), ("mentor", "🤝"), ("nhóm học", "👥"), ("peer", "👥"),
+        ("diễn đàn", "💬"), ("thảo luận", "💬"), ("quiz", "✅"), ("tự kiểm tra", "✅"), ("quỹ", "🏠"), ("thiết bị", "🏠"), ("lịch", "📅"),
+        ("nhắc", "📅"), ("đánh giá lại", "📊"), ("tự đánh giá", "📊"), ("phân loại", "📊")]
+
+
+def icon_of(task):
+    t = task.lower()
+    return next((ic for k, ic in ICON if k in t), "📚")
+
+
+def show_roadmap(rm, res):
+    a = rm["after"]
+    cur_c, aft_c = PRIORITY[res["level"]][2], PRIORITY[a["level"]][2]
+    pc = lambda r: f"{PERSONAS[r['persona']['index']]['code']} × {RISKS[r['risk']['index']]['code']}"
+    # ---- Dải hành trình: hiện tại -> 4 tuần -> mục tiêu
+    node = ("<div style='flex:1;min-width:0;border-radius:10px;padding:10px 8px;text-align:center;"
+            "background:{bg};border:2px solid {bd};color:{fg}'>{body}</div>")
+    arrow = "<div style='align-self:center;font-size:1.3rem;opacity:.6;padding:0 2px'>➜</div>"
+    parts = [node.format(bg=cur_c, bd=cur_c, fg="white", body=f"<div style='font-size:.75rem;opacity:.9'>HIỆN TẠI · tuần 1–5</div>"
+                         f"<div style='font-size:1.5rem;font-weight:700'>{pct(res['rate'], 0)}</div><div style='font-size:.8rem'>{pc(res)} · {PRIORITY[res['level']][0]}</div>")]
+    for k, w in enumerate(rm["weeks"]):
+        fill = int(w["days"] / 7 * 100)
+        parts.append(node.format(bg="rgba(128,128,128,0.10)", bd="rgba(128,128,128,0.35)", fg="inherit",
+                                 body=f"<div style='font-size:.75rem;opacity:.7'>TUẦN {w['week']}</div><div style='font-weight:600;font-size:.9rem;min-height:2.4em'>{w['theme']}</div>"
+                                      f"<div style='height:6px;background:rgba(128,128,128,.25);border-radius:3px;margin:6px 4px'>"
+                                      f"<div style='height:6px;width:{fill}%;background:#2f5d8a;border-radius:3px'></div></div>"
+                                      f"<div style='font-size:.8rem'>🎯 {w['days']}/7 ngày học</div>"))
+    parts.append(node.format(bg=aft_c, bd=aft_c, fg="white", body=f"<div style='font-size:.75rem;opacity:.9'>MỤC TIÊU · sau tuần 9</div>"
+                             f"<div style='font-size:1.5rem;font-weight:700'>{pct(a['rate'], 0)}</div><div style='font-size:.8rem'>{pc(a)} · {PRIORITY[a['level']][0]}</div>"))
+    st.markdown("<div style='display:flex;gap:4px;align-items:stretch;margin:4px 0 12px 0'>" + arrow.join(parts) + "</div>", unsafe_allow_html=True)
+    drop = (res["rate"] - a["rate"]) * 100
+    if drop >= 1:
+        st.success(f"Nếu hoàn thành lộ trình, sinh viên chuyển sang nhóm có rủi ro quan sát **{pct(a['rate'], 0)}**, thấp hơn **{drop:.0f} điểm** so với hiện tại.")
+    else:
+        st.info("Hành vi học tập của sinh viên đã ở mức của lớp; rủi ro chủ yếu đến từ hồ sơ học thuật – hoàn cảnh, "
+                "nên lộ trình tập trung vào các việc hỗ trợ đi kèm thay vì tăng thời gian học.")
+    # ---- Chi tiết từng tuần
+    grid = st.columns(2) + st.columns(2)   # lưới 2×2 cho dễ đọc
+    for col, w in zip(grid, rm["weeks"]):
+        with col.container(border=True):
+            st.markdown(f"##### Tuần {w['week']} · {w['theme']}")
+            st.progress(min(w["days"] / 7, 1.0), text=f"{w['days']} ngày học/tuần · ~{th(w['clicks'])} lượt truy cập")
+            st.markdown("\n".join(f"{icon_of(t)} {t}  " for t in w["tasks"]))
+            st.caption(f"🔎 **Kiểm tra:** {w['check']}")
+    # ---- Biểu đồ mục tiêu
+    fig = go.Figure()
+    wk = ["Tuần 1–5<br>(hiện tại)"] + [f"Tuần {w['week']}" for w in rm["weeks"]]
+    fig.add_trace(go.Bar(x=wk, y=[round(rm["cur_d"], 1)] + [w["days"] for w in rm["weeks"]], name="Ngày học/tuần",
+                         marker_color=["#c2620f"] + ["#2f5d8a"] * 4, text=[vn(rm["cur_d"], 1)] + [str(w["days"]) for w in rm["weeks"]], textposition="outside"))
+    fig.add_hline(y=rm["med_d"], line_dash="dash", line_color="#8a94a6", annotation_text=f"Trung vị lớp: {vn(rm['med_d'], 1)} ngày/tuần", annotation_position="top left")
+    fig.update_layout(height=290, margin=dict(l=10, r=10, t=40, b=10), yaxis=dict(title="Ngày học/tuần", range=[0, 7.8]), showlegend=False,
+                      title="Nhịp học: hiện tại và mục tiêu từng tuần")
+    st.plotly_chart(fig, width="stretch")
+    st.caption("🎯 mục tiêu tăng dần từ nhịp hiện tại tới trung vị của lớp · 📝 bài đánh giá · 🤝 gặp cố vấn/mentor · 👥 học nhóm · 💬 diễn đàn · "
+               "✅ tự kiểm tra · 🏠 hỗ trợ hoàn cảnh · 📅 lịch học · 📊 đánh giá lại. Tỷ lệ \"mục tiêu\" là tỷ lệ quan sát của nhóm sinh viên có hành vi tương ứng, "
+               "dùng để tạo động lực, không phải cam kết nhân quả.")
+
+
+def roadmap_text(rm):
+    lines = ["Lộ trình 4 tuần (tuần 6–9):"]
+    for w in rm["weeks"]:
+        lines.append(f"  Tuần {w['week']} – {w['theme']} (mục tiêu {w['days']} ngày học/tuần, ~{w['clicks']} lượt truy cập)")
+        lines += [f"    - {t}" for t in w["tasks"]] + [f"    Kiểm tra: {w['check']}"]
+    a = rm["after"]
+    lines.append(f"  Nếu hoàn thành: rủi ro quan sát còn {a['rate'] * 100:.0f}% ({PRIORITY[a['level']][0]}).")
+    return lines
+
+
 def page_individual():
     st.header("Phân tích cá nhân")
     st.caption("Nhập dữ liệu 5 tuần đầu của một sinh viên, hoặc chọn hồ sơ mẫu. Kết quả cập nhật ngay khi kéo thanh trượt.")
@@ -985,11 +1126,14 @@ def page_individual():
             s_name, s_vi = STYLES[res["style"]]
             st.info(f"**Luật điều chỉnh theo phong cách học** – {s_vi} ({s_name}): {STYLE_ACTIONS[res['style']]}")
 
-        tabs = st.tabs(["Sinh viên", "Giảng viên", "Cố vấn học tập", "Kịch bản cải thiện", "Phiếu tư vấn"])
-        for tab, role in zip(tabs[:3], ("sv", "gv", "cv")):
+        tabs = st.tabs(["Lộ trình 4 tuần", "Sinh viên", "Giảng viên", "Cố vấn học tập", "Kịch bản cải thiện", "Phiếu tư vấn"])
+        rm = roadmap(behavior, rv, cls, res)
+        with tabs[0]:
+            show_roadmap(rm, res)
+        for tab, role in zip(tabs[1:4], ("sv", "gv", "cv")):
             with tab:
                 st.markdown("\n".join(f"{i + 1}. {t}" for i, t in enumerate(role_actions(pi, ri, res["level"], role))))
-        with tabs[3]:
+        with tabs[4]:
             wi = what_if(behavior, rv, cls, res)
             if wi.empty:
                 st.success("Sinh viên đã nộp đủ bài sớm và học đều ít nhất như trung vị lớp; không có kịch bản cải thiện nào cần gợi ý.")
@@ -998,13 +1142,14 @@ def page_individual():
                 st.dataframe(wi, hide_index=True, width="stretch", column_config={
                     "Rủi ro quan sát": st.column_config.NumberColumn(format="%.0f%%"), "Thay đổi": st.column_config.NumberColumn(format="%+.0f điểm")})
                 st.caption("Đây là tỷ lệ quan sát của nhóm sinh viên có đặc điểm tương ứng, dùng để tư vấn và tạo động lực, không phải cam kết nhân quả.")
-        with tabs[4]:
+        with tabs[5]:
             lines = [f"PHIẾU TƯ VẤN HỌC TẬP – Lớp {cls}", "",
                      f"Persona hành vi: {P['code']} {P['vi']} ({P['name']})", f"Hồ sơ rủi ro: {Rk['code']} {Rk['vi']} ({Rk['name']})",
                      f"Mức ưu tiên: {lv_name} – {lv_sla} (rủi ro quan sát {pct(res['rate'])}, n = {th(res['n'])})", "",
                      "Luật can thiệp:", f"  {rule_then(pi, ri)}", ""]
             for role, nm in (("sv", "Gợi ý cho sinh viên"), ("gv", "Gợi ý cho giảng viên"), ("cv", "Gợi ý cho cố vấn học tập")):
                 lines.append(nm + ":"); lines += [f"  - {t}" for t in role_actions(pi, ri, res["level"], role)]
+            lines += [""] + roadmap_text(rm)
             if not wi.empty:
                 lines += ["", "Kịch bản cải thiện:"] + [f"  - {r['Kịch bản']}: rủi ro còn {r['Rủi ro quan sát']:.0f}% ({r['Mức ưu tiên']})" for _, r in wi.iterrows()]
             txt = "\n".join(lines)
